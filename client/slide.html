@@ -1,0 +1,12 @@
+<template name="slide">
+	{{#with slide}}
+	<div class="well">
+		<h1>Slide {{slide_number}} - {{title}}</h1>
+	  <ul>
+	    {{#each text_frames}}
+	    	<li>{{{escaped_text this}}}</li>
+	    {{/each}}
+	  </ul>
+	</div>
+	{{/with}}
+</template>

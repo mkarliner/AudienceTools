@@ -1,0 +1,13 @@
+<template name="slides">
+	<div class="well">
+		<h1>Slides</h1>
+	  <table>
+	    {{#each list}}
+	    	<tr> 
+			<td><a href="/slide/{{_id}}">{{slide_number}}</a></td>
+			<td><a href="/slide/{{_id}}">{{title}}</a></td>
+			</tr>
+	    {{/each}}
+	  </table>
+	</div>
+</template>

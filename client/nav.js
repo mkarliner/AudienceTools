@@ -1,0 +1,15 @@
+Template.nav.events = {
+	'click #channels': function() {
+		console.log("Channel button clicked", this.event);
+		Meteor.Router.to('/');
+	},
+	'click #slides': function() {
+		Meteor.Router.to('/slides');
+	},
+	'click #polls': function() {
+		Meteor.Router.to('/polls');
+	},
+	'click #questions': function() {
+		Meteor.Router.to('/questions');
+	}
+}

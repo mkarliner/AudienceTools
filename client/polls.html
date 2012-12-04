@@ -1,0 +1,28 @@
+<template name="polls">
+	<div class="well">
+		<h1>List of Available Polls</h1>
+	  <table>
+		<tr><th>Question</th><th>Time Left</th></tr>
+	    {{#each list}}
+	    <tr> 
+			<td><a href="/polls/{{_id}}">{{question}}</a></td>
+			<td>{{time_left}}</td>
+		</tr>
+	    {{/each}}
+	  </table>
+  </div>
+</template>
+
+<template name="poll">
+	{{#with poll}}
+	<div class="well">
+		<h1>Poll: {{question}}</h1>
+		<h2>Time Left: {{time_left}}</h2>
+	  <ul>
+	    {{#each options}}
+	    	<li>{{this}}</li>
+	    {{/each}}
+	  </ul>
+	</div>
+	{{/with}}
+</template>

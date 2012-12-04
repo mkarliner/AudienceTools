@@ -1,0 +1,42 @@
+{
+  "meteor": {
+    "git": "https://github.com/meteor/meteor.git",
+    "branch": "master",
+    "commit": "16cf8a26218ae4650eb36b25ee55c2b5f6a71a31"
+  },
+  "dependencies": {
+    "basePackages": {
+      "collection-api": {},
+      "connect-log": {},
+      "router": {},
+      "bootstrap-updated": {}
+    },
+    "packages": {
+      "collection-api": {
+        "git": "https://github.com/crazytoad/meteor-collectionapi.git",
+        "tag": "v0.1.12",
+        "commit": "08a660b5d227b613fa38793f916c4dd055fb8ad0"
+      },
+      "connect-log": {
+        "git": "https://github.com/Charuru/connect-log.git",
+        "tag": "v1.0.0",
+        "commit": "09099d7ab11b78344793a8893c6b658695838c2d"
+      },
+      "router": {
+        "git": "https://github.com/tmeasday/meteor-router.git",
+        "tag": "v0.2.6",
+        "commit": "a1866908a9fb6d287bb877c6583cee93f89e378e"
+      },
+      "bootstrap-updated": {
+        "git": "https://github.com/Charuru/bootstrap-updated.git",
+        "tag": "v1.0.1",
+        "commit": "bdd5fcc8e134e62bcbb9d11aad8270534ffb6493"
+      },
+      "page-js": {
+        "git": "https://github.com/tmeasday/meteor-page-js.git",
+        "tag": "v1.3.1",
+        "commit": "ee0b651869928abe50b5d06d7f32ccd2e657883a"
+      }
+    }
+  }
+}

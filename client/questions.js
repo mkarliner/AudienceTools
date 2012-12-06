@@ -35,6 +35,7 @@ Template.new_question.events = {
 			user_id: Meteor.userId(), 
 			user_email: Meteor.user().emails[0].address,
 			channel_id: Session.get('currentChannelId'),
+			status: 'open',
 			});
 		Meteor.Router.to('/questions');
 	}

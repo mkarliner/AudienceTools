@@ -9,6 +9,17 @@ Meteor.startup(function () {
 	Meteor.publish("slides", function() {
 		return Slide.find({});
 	});
+	Meteor.publish("questions", function() {
+		return Question.find({});
+	});
+	Meteor.publish("votes", function() {
+		if(this.admin == true) {
+			return Vote.find({});
+		} else {
+			return Vote.find({user_id: this.userId})
+		}
+		
+	});
 	
 	console.log("Started");
 	
@@ -21,17 +32,25 @@ Meteor.setInterval(function(){
 
 Meteor.methods({
 	test_method: function(arg1, arg2) {
-		console.log("I've  been called!", arg1, arg2);
+		// console.log("I've  been called!", arg1, arg2);
 		return "boo!";
 		
 	},
 	
-	start_channel: function(ch) {
-		console.log("Channel started ", ch);
+	start_channel: function(ch, name) {
+		// console.log("Dropping channels - REMOVE");
+		// 		Channel.remove({});
+		console.log("Channel started ", ch, name);
 		var channel = Channel.findOne({name: ch});
+		var owner = Meteor.users.findOne({'emails.0.address': name});
+		console.log("Owner: ", owner, name)
+		if(owner === null) {
+			console.log("Bad Owner:", name);
+			return;
+		} 
 		console.log("Channel found ", channel)
 		if(channel === undefined) {
-			var channel_id = Channel.insert({name: ch, last_run: new Date()});
+			var channel_id = Channel.insert({name: ch, owner_email: owner.emails[0].address, owner_id: owner._id, last_run: new Date()});
 		} else {
 			channel_id = channel._id;
 			Channel.update(channel_id, {$set: {last_run: new Date()}});
@@ -42,11 +61,11 @@ Meteor.methods({
 	},
 	
 	info: function(channel_id, slide_number, notes, text_frames) {
-		console.log("Slide ", channel_id, slide_number);
+		// console.log("Slide ", channel_id, slide_number);
 		var slide = Slide.findOne({channel_id: channel_id, slide_number: slide_number});
-		console.log("Finding slide ", slide);
+		// console.log("Finding slide ", slide);
 		if(slide===undefined) {
-			console.log("Inserting new slide ", slide_number, text_frames);
+			// console.log("Inserting new slide ", slide_number, text_frames);
 			Slide.insert({
 				channel_id: channel_id,
 				title: text_frames[0],
@@ -58,19 +77,37 @@ Meteor.methods({
 	},
 	
 	poll: function(channel_id, slide_number, question, options, timeout) {
-		console.log("Poll ", question);
-		console.log("Options", options);
+		// console.log("Poll ", question);
+		// console.log("Options", options);
 		var poll = Poll.findOne({channel_id: channel_id, slide_number: slide_number, 	question: question});
+		var votes = [];
+		for(var i=0; i<options.length; i++) {
+			votes[i] = 0;
+		}
 		if(poll === undefined) {
-			console.log("Inserting new poll", question);
+			// console.log("Inserting new poll", question);
 			Poll.insert({
 				channel_id: channel_id,
 				question: question, 
 				options: options,
+				votes: votes, 
+				slide_number: slide_number,
+				slide_id: Slide.findOne({channel_id: channel_id, slide_number: slide_number})._id,
 				timeout: timeout,
 				time_left: timeout
 			});
 		}
+	},
+	
+	register_vote: function(poll_id, option) {
+		console.log("Vote", poll_id, options);
+		var p = Poll.find({_id: poll_id});
+		var i =0;
+		while(p.options[i] != option) {
+			i++;
+		}
+		p.votes[i]++;
+		p.save();
 	}
 });
 

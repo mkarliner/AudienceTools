@@ -1,0 +1,46 @@
+<template name="questions">
+	<button class="btn primary-btn">Register New Question</button>
+	<div class="well">
+		<h1>List of Questions</h1>
+	  <table>
+		<tr><th>Question</th><th>Who</th><th>Slide</th><th>Status</th></tr>
+	    {{#each list}}
+	    <tr> 
+			<td><a href="/question/{{_id}}">{{question}}</a></td>
+			<td>{{user_id}}</td>
+		</tr>
+	    {{/each}}
+	  </table>
+  </div>
+</template>
+
+
+<template name="new_question">
+	<div class="well well-small">Tip: You don't have to enter your whole question if it is too complicated to type.
+		Just register the fact that you would like to ask a question.
+	</div>
+	<div class="form-horizontal">
+		<fieldset>
+			<div class="control-group">
+				<legend>New Question</legend>
+				<div class="controls">
+	 				<label>Question</label> 
+					<input type="text" id="question" value="I have a question"/>
+				</div>
+				<div class="controls">
+					<label>About - Slide</label> 
+					<select id="about">
+						<option value="general">General Question</option>
+						{{#each slide}}
+							<option value="_id">{{title}}</option>
+						{{/each}}
+					</select>
+				</div>
+				<div class="controls">
+					 <button class="btn btn-primary">Register Question</button>
+				</div>
+			</div>
+		</div>
+
+	</form>
+</template>

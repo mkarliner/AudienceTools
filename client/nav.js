@@ -1,6 +1,6 @@
 Template.nav.events = {
 	'click #channels': function() {
-		console.log("Channel button clicked", this.event);
+		// console.log("Channel button clicked", this.event);
 		Meteor.Router.to('/');
 	},
 	'click #slides': function() {

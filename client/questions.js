@@ -1,0 +1,32 @@
+Template.questions.events = {
+	'click .btn': function(ev) {
+		// var option = ev.srcElement.id.replace(/(\n|\r)+$/, '');
+			Meteor.Router.to('/questions/new');
+	}
+}
+
+Template.questions.list = function() {
+	var questions = Question.find({channel_id: Session.get('currentChannelId')});
+	return questions;
+}
+
+Template.new_question.slides = function() {
+	var channel = Channel.findOne(Session.get('currentChannelId'));
+	return Slide.find({channel_id: channel._id});
+}
+
+Template.new_question.events = {
+	'click .btn': function(ev) {
+		console.log("CHANNEL: ", Session.get('currentChannelId'));
+		var question = document.getElementById("question").value;
+		var about = document.getElementById("about").value;
+		console.log("Question: ", question, about);
+		Question.insert({
+			question: question,
+			about: about, 
+			user_id: Meteor.userId(), 
+			channel_id: Session.get('currentChannelId'),
+			});
+		Meteor.Router.to('/questions');
+	}
+}

@@ -4,6 +4,10 @@ Meteor.Router.add({
 		Session.set('currentChannelId', id);
 		return 'slides';
 	},
+	'/channels/:id/dashboard': function(id) {
+		Session.set('currentChannelId', id);
+		return 'dashboard';
+	},
 	'/slides': 		'slides',
 	'/slide/:id': function(id) {
 		Session.set('currentSlideId', id);
@@ -14,6 +18,12 @@ Meteor.Router.add({
 		Session.set('currentPollId', id);
 		return 'poll';
 	},
+	'/questions': 'questions',
+	'/questions/new': 'new_question',
+	'/questions/:id': function(id) {
+		Session.set('currentQuestionId', id);
+		return 'question';
+	},
 	'/about': 		function() {
 		if(Session.get('aboutUs')) {
 			return 'aboutUs';
@@ -22,3 +32,31 @@ Meteor.Router.add({
 		}
 	}
 });
+
+
+Meteor.Router.filters({
+  'checkLoggedIn': function(page) {
+    if (Meteor.user()) {
+      if (Meteor.user().loading) {
+        return 'loading';
+      } else {
+        return page;
+      }
+    } else {
+      return 'signin';
+    }
+  },
+
+  'checkChannelSelected': function(page) {
+	var channel_id = Session.get('currentChannelId');
+	console.log('Channel: ', channel_id);
+	if(channel_id !=  undefined) {
+		return page;
+	} else {
+		return 'channels';
+	}
+}
+});
+
+Meteor.Router.filter('checkLoggedIn');
+Meteor.Router.filter('checkChannelSelected');

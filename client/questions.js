@@ -10,6 +10,14 @@ Template.questions.list = function() {
 	return questions;
 }
 
+Template.questions.about = function(question) {
+	if(question.about == 'general') {
+		return 'General Question';
+	} else {
+		return Slide.find(question.about).title;
+	}
+}
+
 Template.new_question.slides = function() {
 	var channel = Channel.findOne(Session.get('currentChannelId'));
 	return Slide.find({channel_id: channel._id});
@@ -25,6 +33,7 @@ Template.new_question.events = {
 			question: question,
 			about: about, 
 			user_id: Meteor.userId(), 
+			user_email: Meteor.user().emails[0].address,
 			channel_id: Session.get('currentChannelId'),
 			});
 		Meteor.Router.to('/questions');

@@ -41,8 +41,9 @@ Meteor.methods({
 		// console.log("Dropping channels - REMOVE");
 		// 		Channel.remove({});
 		console.log("Channel started ", ch, name);
-		var channel = Channel.findOne({name: ch});
 		var owner = Meteor.users.findOne({'emails.0.address': name});
+		var channel = Channel.findOne({name: ch, owner_id: owner.id});
+		
 		console.log("Owner: ", owner, name)
 		if(owner === null) {
 			console.log("Bad Owner:", name);

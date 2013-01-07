@@ -32,7 +32,7 @@ Meteor.setInterval(function(){
 
 Meteor.methods({
 	test_method: function(arg1, arg2) {
-		// console.log("I've  been called!", arg1, arg2);
+		console.log("Connection test", arg1, arg2);
 		return "boo!";
 		
 	},
@@ -43,15 +43,14 @@ Meteor.methods({
 		console.log("Channel started ", ch, name);
 		var owner = Meteor.users.findOne({'emails.0.address': name});
 		var channel = Channel.findOne({name: ch, owner_id: owner.id});
-		
-		console.log("Owner: ", owner, name)
+		//console.log("Owner: ", owner, name)
 		if(owner === null) {
 			console.log("Bad Owner:", name);
 			return;
 		} 
-		console.log("Channel found ", channel)
+		console.log("Channel ", channel)
 		if(channel === undefined) {
-			var channel_id = Channel.insert({name: ch, owner_email: owner.emails[0].address, owner_id: owner._id, last_run: new Date()});
+			var channel_id = Channel.insert({name: ch, owner_email: owner.emails[0].address, owner_id: owner.id, last_run: new Date()});
 		} else {
 			channel_id = channel._id;
 			Channel.update(channel_id, {$set: {last_run: new Date()}});

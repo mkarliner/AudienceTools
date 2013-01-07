@@ -31,12 +31,14 @@
 				</div>
 				<div class="controls">
 					<label>About - Slide</label> 
+					{{#with slide}}
 					<select id="about">
 						<option value="general">General Question</option>
-						{{#each slide}}
+						{{#each slides}}
 							<option value="_id">{{title}}</option>
 						{{/each}}
 					</select>
+					{{/with}}
 				</div>
 				<div class="controls">
 					 <button class="btn btn-primary">Register Question</button>

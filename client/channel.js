@@ -3,6 +3,14 @@ Template.channels.list = function() {
 	return channels;
 },
 
+Template.channels.logged_in = function() {
+	if(Meteor.user() != null) {
+		return true;
+	}else{
+		return false;
+	}
+}
+
 Template.channels.last_date = function() {
 	var d =new Date(this.last_run);
 	return d.toDateString() + " - " + d.getHours() + ":" + d.getMinutes();

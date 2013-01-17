@@ -12,4 +12,12 @@ Template.nav.events = {
 	'click #questions': function() {
 		Meteor.Router.to('/questions');
 	}
+},
+
+Template.nav.currentChannel = function() {
+	if(Session.get('currentChannelId') != undefined) {
+		return true;
+	} else {
+		return false;
+	}
 }

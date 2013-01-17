@@ -1,12 +1,13 @@
 <template name="channels">
+	{{#if currentUser }}
 	<h1>Channels</h1>
 	<div class="well">
   		<table>
 			<tr>
-				<th>Name</th>
-				<th>Started</th>
+				<th>Title</th>
+				<th>Last Started</th>
 				<th>Owner</th>
-				<th>Dashboard</th>
+				<th></th>
 			</tr>
 	    	{{#each list}}
 		    <tr>
@@ -15,9 +16,16 @@
 				<td>{{owner_email}}</td>
 				{{#if owner this}}
 				<td><a href="/channels/{{_id}}/dashboard">Dashboard</a></td>
+				<td><a href="/channels/{{_id}}/delete">Delete</a></td>
 				{{/if}}
 			<tr>
 		    {{/each}}
 	  </table>
 	</div>
+	{{ else }}
+		<div class="well">
+			Please click on Sign In to  log in or create an new account
+			
+		</div>
+	{{/if}}
 </template>

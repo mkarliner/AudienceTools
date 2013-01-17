@@ -8,6 +8,11 @@ Meteor.Router.add({
 		Session.set('currentChannelId', id);
 		return 'dashboard';
 	},
+	'/channels/:id/delete': function(id) {
+		console.log("Removing channel ", id)
+		Channel.remove(id);
+		return 'channels';
+	},
 	'/slides': 		'slides',
 	'/slide/:id': function(id) {
 		Session.set('currentSlideId', id);

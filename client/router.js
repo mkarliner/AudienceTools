@@ -29,6 +29,10 @@ Meteor.Router.add({
 		Session.set('currentQuestionId', id);
 		return 'question';
 	},
+	'/question/:id': function(id) {
+		Session.set('currentQuestionId', id);
+		return 'question';
+	},
 	'/about': 		function() {
 		if(Session.get('aboutUs')) {
 			return 'aboutUs';

@@ -11,10 +11,11 @@ Template.questions.list = function() {
 }
 
 Template.questions.about = function(question) {
+	console.log("About ", question.about);
 	if(question.about == 'general') {
 		return 'General Question';
 	} else {
-		return Slide.find(question.about).title;
+		return Slide.findOne({_id: question.about}).title;
 	}
 }
 

@@ -56,6 +56,7 @@ Meteor.methods({
 			Channel.update(channel_id, {$set: {last_run: new Date()}});
 			Slide.remove({channel_id: channel_id});
 			Poll.remove({channel_id: channel_id});
+			Question.remove({channel_id: channel_id});
 		}
 		return channel_id;
 	},

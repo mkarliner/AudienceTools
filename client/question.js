@@ -1,3 +1,12 @@
+Template.question.events = {
+	'click .btn': function(ev) {
+		Question.update(
+			{_id: Session.get('currentQuestionId')},
+			{$set: {answer: document.getElementById("answer").value, status: "closed" }}
+			);
+		Meteor.Router.to('/questions');
+	}
+}
 Template.question.question =  function() {
 		var id = Session.get('currentQuestionId');
 		console.log("question called", id );
@@ -5,6 +14,16 @@ Template.question.question =  function() {
 		console.log("Question found ", s);
 		return (Question.findOne({_id: id}));
 	};
+	
+Template.question.open = function(){
+	var id = Session.get('currentQuestionId');
+ 	var q = Question.findOne({_id: id});
+	if(q.status == "open") {
+		return true;
+	} else {
+		return false;
+	}
+};
 	
 Template.question.about = function(id) {
 	if(id == 'general') {

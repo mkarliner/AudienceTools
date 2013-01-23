@@ -8,6 +8,29 @@
 		<div>{{question.question}}</div>
 		<h2>Status</h2>
 		<div>{{status}}</div>
-	</div>
+	
+		{{#if  open}}
+		<div class="form-horizontal">
+			<fieldset>
+				<div class="control-group">
+					<legend>Answer Question</legend>
+					<div class="controls">
+		 				<label>Answer</label> 
+						<textarea class="input" id="answer">Enter answer here</textarea>
+					</div>
+					
+					<div class="controls">
+						 <button class="btn btn-primary">Answer</button>
+					</div>
+				</div>
+			</fieldset>
+
+		</div>
+		{{ else }}
+			<h2>Answer</h2>
+			<div>{{answer}}</div>
+		{{/if}}
+		
 	{{/with}}
+	</div>
 </template>

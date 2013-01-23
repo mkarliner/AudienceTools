@@ -2,10 +2,12 @@
 	<div class="well">
 		<h1>Slides</h1>
 	  <table>
+		<tr><td></td><td>Title</td><td>Questions</td></tr>
 	    {{#each list}}
 	    	<tr> 
 			<td><a href="/slide/{{_id}}">{{slide_number}}</a></td>
-			<td><a href="/slide/{{_id}}">{{title}}</a></td>
+			<td><a href="/slide/{{_id}}">{{short_title title}}</a></td>
+			<td>{{questions _id}}</td>
 			</tr>
 	    {{/each}}
 	  </table>

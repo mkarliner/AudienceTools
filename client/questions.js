@@ -15,7 +15,8 @@ Template.questions.about = function(question) {
 	if(question.about == 'general') {
 		return 'General Question';
 	} else {
-		return Slide.findOne({_id: question.about}).title;
+		var slide = Slide.findOne({_id: question.about});
+		return slide.title.size < 40 ? slide.title : slide.title.substring(0,36) + "...";
 	}
 }
 

@@ -1,0 +1,46 @@
+<template name="topics">
+	<div class="well">
+		<h1>List of Topics</h1>
+	  <table border=1 padding=10>
+		<tr><th>Topic</th></tr>
+	    {{#each list}}
+	    <tr> 
+			<td><a href="/topics/{{_id}}">{{subject}}</a></td>
+		</tr>
+	    {{/each}}
+	  </table>
+  </div>
+</template>
+
+
+<template name="topic">
+	{{#with topic}}
+	<div class="well">
+		<p> {{subject}}</p>
+	</div>
+	<div>
+	<table border=1 padding=10>
+		<tr><th>Comment</th><th>Who</th></tr>
+		{{#each comments}}
+		<tr><td>{{body}}</td><td>{{user_email}}</td></tr>
+		{{/each}}
+	</table>
+	<div>
+	<div class="form-horizontal">
+		<fieldset>
+			<div class="control-group">
+				<legend>Post Comment</legend>
+				<div class="controls">
+	 				<label></label> 
+					<textarea class="input" id="comment">Enter comment here</textarea>
+				</div>
+				
+				<div class="controls">
+					 <button class="btn btn-primary">Post</button>
+				</div>
+			</div>
+		</fieldset>
+
+	</div>
+	{{/with}}
+</template>

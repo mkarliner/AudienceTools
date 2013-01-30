@@ -3,6 +3,8 @@ Meteor.subscribe("channels");
 Meteor.subscribe("slides");
 Meteor.subscribe("votes");
 Meteor.subscribe("questions");
+Meteor.subscribe("topics");
+Meteor.subscribe("comments");
 
 
 Poll.find().observe({

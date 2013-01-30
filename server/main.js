@@ -12,8 +12,14 @@ Meteor.startup(function () {
 	Meteor.publish("questions", function() {
 		return Question.find({});
 	});
+	Meteor.publish("topics", function() {
+		return Topic.find({});
+	});
+	Meteor.publish("comments", function() {
+		return Comment.find({});
+	});
 	Meteor.publish("votes", function() {
-		if(this.admin == true) {
+		if( true) {
 			return Vote.find({});
 		} else {
 			return Vote.find({user_id: this.userId})
@@ -57,6 +63,7 @@ Meteor.methods({
 			Slide.remove({channel_id: channel_id});
 			Poll.remove({channel_id: channel_id});
 			Question.remove({channel_id: channel_id});
+			Topic.remove({channel_id: channel_id});
 		}
 		return channel_id;
 	},
@@ -98,6 +105,16 @@ Meteor.methods({
 				time_left: timeout
 			});
 		}
+	},
+	
+	topic: function(channel_id, slide_number, subject) {
+		Topic.insert({
+			channel_id: channel_id,
+			subject: subject,
+			slide_number: slide_number,
+			slide_id: Slide.findOne({channel_id: channel_id, slide_number: slide_number})._id
+		});
+		
 	},
 	
 	register_vote: function(poll_id, option) {

@@ -11,7 +11,10 @@ Template.nav.events = {
 	},
 	'click #questions': function() {
 		Meteor.Router.to('/questions');
-	}
+	},
+	'click #topics': function(){
+		Meteor.Router.to('/topics');
+	},
 },
 
 Template.nav.currentChannel = function() {

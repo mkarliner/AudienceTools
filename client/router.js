@@ -23,6 +23,11 @@ Meteor.Router.add({
 		Session.set('currentPollId', id);
 		return 'poll';
 	},
+	'/topics': 'topics',
+	'/topics/:id': function(id){
+		Session.set('currentTopicId', id);
+		return 'topic';
+	},
 	'/questions': 'questions',
 	'/questions/new': 'new_question',
 	'/questions/:id': function(id) {

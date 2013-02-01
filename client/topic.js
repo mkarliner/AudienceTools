@@ -5,12 +5,22 @@ Template.topics.list = function() {
 	return ts;
 }
 
+
+Template.topics.comments = function(id) {
+	console.log("topics", id)
+	var t = Comment.find({topic_id: id});
+	var cnt = 0;
+	t.forEach(function() {cnt++;})
+	return cnt > 0 ? cnt : "";
+};
+
 Template.topic.events = {
 	'click .btn': function(ev) {
 		console.log("comment comming");
 		var body = document.getElementById("comment").value;
 		Comment.insert(
 			{topic_id: Session.get('currentTopicId'),
+			channel_id: Session.get('currentChannelId'),
 			body: body,
 			user_id: Meteor.userId(), 
 			user_email: Meteor.user().emails[0].address	});

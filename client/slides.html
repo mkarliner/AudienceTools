@@ -1,13 +1,18 @@
 <template name="slides">
 	<div class="well">
-		<h1>Slides</h1>
+		<h1 >Slides</h1>
 	  <table>
-		<tr><td></td><td>Title</td><td>Questions</td></tr>
+		 <colgroup>
+		    <col  class="col2">
+		    <col  class="col1">
+			<col  >
+		  </colgroup>
+		<tr><th></th><th>Title</th><th>Questions</th></tr>
 	    {{#each list}}
 	    	<tr> 
 			<td><a href="/slide/{{_id}}">{{slide_number}}</a></td>
 			<td><a href="/slide/{{_id}}">{{short_title title}}</a></td>
-			<td>{{questions _id}}</td>
+			<td style="text-align:right">{{questions _id}}</td>
 			</tr>
 	    {{/each}}
 	  </table>

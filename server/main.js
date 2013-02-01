@@ -19,11 +19,7 @@ Meteor.startup(function () {
 		return Comment.find({});
 	});
 	Meteor.publish("votes", function() {
-		if( true) {
-			return Vote.find({});
-		} else {
-			return Vote.find({user_id: this.userId})
-		}
+		return Vote.find({});
 		
 	});
 	
@@ -64,6 +60,7 @@ Meteor.methods({
 			Poll.remove({channel_id: channel_id});
 			Question.remove({channel_id: channel_id});
 			Topic.remove({channel_id: channel_id});
+			Vote.remove({channel_id: channel_id});
 		}
 		return channel_id;
 	},

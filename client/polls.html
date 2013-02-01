@@ -2,11 +2,11 @@
 	<div class="well">
 		<h1>List of Polls</h1>
 	  <table>
-		<tr><th>Question</th><th>Time Left</th></tr>
+		<tr><th>Question</th><!-- <th>Time Left</th> --></tr>
 	    {{#each list}}
 	    <tr> 
 			<td><a href="/polls/{{_id}}">{{question}}</a></td>
-			<td>{{time_left}}</td>
+			<!-- <td>{{time_left}}</td> -->
 		</tr>
 	    {{/each}}
 	  </table>
@@ -16,13 +16,13 @@
 <template name="poll">
 	{{#with poll}}
 	<div class="well">
-		<h1>Poll: {{question}}</h1>
-		<h2>Time Left: {{time_left}}</h2>
-	  <div>
+		<p class="topic-subject">Poll: {{question}}</p>
+		<!-- <h2>Time Left: {{time_left}}</h2> -->
+	  <div class="btn-group-wrap">
 		{{#unless voted}}
 		<div class="btn-group btn-group-vertical">
 	    	{{#each options}}
-		    	<button class="btn" id="{{this}}">{{this}}</button> 
+		    	<button class="btn poll-btn" id="{{this}}">{{this}}</button> 
 		    {{/each}}
 		</div>
 		{{/unless}}

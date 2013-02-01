@@ -63,7 +63,7 @@ Meteor.Router.filters({
 
   'checkChannelSelected': function(page) {
 	var channel_id = Session.get('currentChannelId');
-	console.log('Channel: ', channel_id);
+	// console.log('Channel: ', channel_id);
 	if(channel_id !=  undefined) {
 		return page;
 	} else {

@@ -1,8 +1,12 @@
 <template name="questions">
+	<div class=btn-group-wrap>
 	<button class="btn primary-btn">Register New Question</button>
+	</div>
+
+	<br />
 	<div class="well">
 		<h1>List of Questions</h1>
-	  <table border=1 padding=10>
+	  <table>
 		<tr><th>Question</th><th>Who</th><th>Slide/About</th><th>Status</th></tr>
 	    {{#each list}}
 	    <tr> 

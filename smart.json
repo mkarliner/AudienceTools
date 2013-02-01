@@ -3,6 +3,8 @@
     "collection-api": {},
     "connect-log": {},
     "router": {},
-    "bootstrap-updated": {}
+    "bootstrap-updated": {},
+    "foundation-icons-general": {},
+    "foundation-icons-social": {}
   }
 }

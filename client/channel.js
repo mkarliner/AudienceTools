@@ -13,7 +13,7 @@ Template.channels.logged_in = function() {
 
 Template.channels.last_date = function() {
 	var d =new Date(this.last_run);
-	return d.toDateString() + " - " + d.getHours() + ":" + d.getMinutes();
+	return d.format("hh:MM TT");
 },
 
 Template.channels.owner = function(channel) {

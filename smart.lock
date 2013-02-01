@@ -2,14 +2,16 @@
   "meteor": {
     "git": "https://github.com/meteor/meteor.git",
     "branch": "master",
-    "commit": "067113a37dd4e7824db1a16d5f7a90c3739eed9c"
+    "commit": "4d98d8cb4e5a95e9e98953f44c872c9332a042a3"
   },
   "dependencies": {
     "basePackages": {
       "collection-api": {},
       "connect-log": {},
       "router": {},
-      "bootstrap-updated": {}
+      "bootstrap-updated": {},
+      "foundation-icons-general": {},
+      "foundation-icons-social": {}
     },
     "packages": {
       "collection-api": {
@@ -24,18 +26,28 @@
       },
       "router": {
         "git": "https://github.com/tmeasday/meteor-router.git",
-        "tag": "v0.3.1",
-        "commit": "ec83354533169fa7b2214f4e1b2faa87164c090f"
+        "tag": "v0.3.4",
+        "commit": "8f0d5303de5b93771e91f21f818be27358c2fb30"
       },
       "bootstrap-updated": {
         "git": "https://github.com/Charuru/bootstrap-updated.git",
         "tag": "v1.0.1",
         "commit": "bdd5fcc8e134e62bcbb9d11aad8270534ffb6493"
       },
+      "foundation-icons-general": {
+        "git": "https://github.com/IainShigeoka/meteor-foundation-icons-general.git",
+        "tag": "v1.0.1",
+        "commit": "0d16dc77ffb76180d63dcbc58716bd1dbf7d66d5"
+      },
+      "foundation-icons-social": {
+        "git": "https://github.com/IainShigeoka/meteor-foundation-icons-social.git",
+        "tag": "v1.0.1",
+        "commit": "c209868d26fd39b4ece777a3c0b010207618042d"
+      },
       "page-js": {
         "git": "https://github.com/tmeasday/meteor-page-js.git",
-        "tag": "v1.3.1",
-        "commit": "ee0b651869928abe50b5d06d7f32ccd2e657883a"
+        "tag": "v1.3.3",
+        "commit": "c1e9832af3fc2b2f5139a16d93a82ca6fa0655da"
       }
     }
   }

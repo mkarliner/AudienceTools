@@ -1,1 +1,56 @@
 /* CSS declarations go here */
+
+
+.vote {
+	font-size: 7em;
+	height: .3em;
+	text-align: right;
+}
+
+.option {
+	text-align: center;
+	padding: .3em;
+}
+
+.navbar .btn-navbar{
+	color: black;
+}
+.col1 {
+	background-color: #e4e8f1;
+}
+
+th {
+	background-color: #8d9ec7;
+}
+.topic-subject {
+	font-size: 1.5em;
+}
+
+td {
+	padding: .5em;
+}
+
+.poll-btn {
+	padding: .5em;
+	margin: 1em;
+}
+
+.btn-group-wrap {
+    text-align: center;
+}
+
+div.btn-group {
+    margin: 0 auto; 
+    text-align: center;
+    width: inherit;
+    display: inline-block;
+}
+
+h1 {
+	font-size: 2em;
+}
+
+h2 {
+	font-size: 1em;
+}
+

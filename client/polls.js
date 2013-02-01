@@ -1,4 +1,5 @@
 Template.polls.list = function() {
+	console.log("poll list called");
 	var polls = Poll.find({channel_id: Session.get('currentChannelId')});
 	return polls;
 }
@@ -38,7 +39,9 @@ Template.poll.voted = function() {
 Template.poll.owner = function() {
 	var id = Session.get('currentPollId');
 	p = Poll.findOne({_id: id});
-	console.log("Poll: ", p);
+	if(p == undefined) {
+		return false;
+	}
 	c = Channel.findOne({_id: p.channel_id});
 	console.log("Channel: ", c);
 	// console.log('Poll ', p.owner_id, 'user', Meteor.userId() );

@@ -7,6 +7,6 @@ preserve-inputs
 accounts-password
 accounts-base
 accounts-ui
-collection-api
 router
 bootstrap-updated
+foundation-icons-social

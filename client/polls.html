@@ -1,7 +1,7 @@
 <template name="polls">
 	<div class="well">
-		<h1>List of Polls</h1>
-	  <table>
+		<h1>Polls</h1>
+	  <table class="table table-bordered">
 		<tr><th>Question</th><!-- <th>Time Left</th> --></tr>
 	    {{#each list}}
 	    <tr> 
@@ -32,8 +32,9 @@
 	  </div>
 	</div>
 	{{#if owner}}
-		<h2>Summary</h2>
+		
 		<div class="well">
+			<h2>Summary</h2>
 			<table border=1>
 				<tr>
 					<th>Option</th>
@@ -45,8 +46,9 @@
 				<tr>
 			</table>
 		</div>
-		<h2>Votes</h2>
+		
 		<div class="well">
+			<h2>Votes</h2>
 			<table border=1>
 				<tr>
 					<th>Who</th>

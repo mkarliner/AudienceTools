@@ -8,5 +8,6 @@ accounts-password
 accounts-base
 accounts-ui
 router
-bootstrap-updated
 foundation-icons-social
+less
+bootstrap-less

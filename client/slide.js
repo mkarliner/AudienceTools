@@ -10,6 +10,6 @@ Template.slide.slide =  function() {
 
 Template.slide.escaped_text = function(str) {
 	console.log(str.replace("\r\n", "<br />"));
-	return str.replace(/\r\n/g, "<br />");
+	return str.replace(/\r\n/g, "<li>");
 };
 

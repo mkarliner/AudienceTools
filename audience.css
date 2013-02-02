@@ -33,10 +33,15 @@ td {
 .poll-btn {
 	padding: .5em;
 	margin: 1em;
+	display: block;
+	width: 100%;
 }
+
 
 .btn-group-wrap {
     text-align: center;
+	display: block;
+	width: 70%;
 }
 
 div.btn-group {
@@ -48,9 +53,14 @@ div.btn-group {
 
 h1 {
 	font-size: 2em;
+	color: #e5372a;
 }
 
 h2 {
 	font-size: 1em;
+	color: #e5372a;
 }
 
+table {
+	
+}

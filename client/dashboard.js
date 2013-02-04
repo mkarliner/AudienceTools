@@ -6,7 +6,7 @@ Template.dashboard.channel =  function() {
 
 Template.dashboard.open_questions = function() {
 	var id = Session.get('currentChannelId');
- 	q = Question.find({channel_id: id, status: 'open'}).fetch();
+ 	var q = Question.find({channel_id: id, status: 'open'}).fetch();
 	// console.log(q);
 	return q.length;
 };
@@ -14,9 +14,27 @@ Template.dashboard.open_questions = function() {
 
 Template.dashboard.closed_questions = function() {
 	var id = Session.get('currentChannelId');
- 	q = Question.find({channel_id: id, status: 'closed'}).fetch();
+ 	var q = Question.find({channel_id: id, status: 'closed'}).fetch();
 	console.log(q);
 	return q.length;
+};
+
+Template.dashboard.latest_question = function() {
+	var id = Session.get('currentChannelId');
+ 	var q = Question.find({channel_id: id}).fetch();
+	var i = q.reverse()[0];
+	
+	// console.log(q);
+	return i ==undefined ? "No questions yet " : i.question;
+};
+
+Template.dashboard.latest_comment = function() {
+	var id = Session.get('currentChannelId');
+ 	var q = Comment.find({channel_id: id}).fetch();
+	var i = q.reverse()[0];
+	
+	// console.log(q);
+	return i ==undefined ? "No comments yet " : i.body;
 };
 
 Template.dashboard.polls = function() {

@@ -42,15 +42,13 @@ Meteor.methods({
 	start_channel: function(ch, name) {
 		// console.log("Dropping channels - REMOVE");
 		// 		Channel.remove({});
+		console.log("Name", name );
 		console.log("Channel started ", ch, name);
 		var owner = Meteor.users.findOne({'emails.0.address': name});
 		var channel = Channel.findOne({name: ch, owner_id: owner._id});
 		//console.log("Owner: ", owner, name)
-		if(owner === null) {
-			console.log("Bad Owner:", name);
-			return;
-		} 
-		console.log("Channel ", channel)
+
+		
 		if(channel === undefined) {
 			var channel_id = Channel.insert({name: ch, owner_email: owner.emails[0].address, owner_id: owner._id, last_run: new Date()});
 		} else {
@@ -62,6 +60,7 @@ Meteor.methods({
 			Topic.remove({channel_id: channel_id});
 			Vote.remove({channel_id: channel_id});
 		}
+		console.log("Channel ", channel);
 		return channel_id;
 	},
 	

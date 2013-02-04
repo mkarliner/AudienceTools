@@ -55,13 +55,15 @@ Template.poll.owner = function() {
 
 Template.poll.events = {
 	'click .btn': function(ev) {
-		var option = ev.srcElement.id.replace(/(\n|\r)+$/, '');
+		var option = ev.target.id.replace(/(\n|\r)+$/, '');
 		var id = Session.get('currentPollId');
 	 	var p = Poll.findOne({_id: id});
+		console.log(p);
 		var i =0;
 		while(p.options[i] != option && i < p.options.length) {
 			i++;
 		}
+		console.log(i);
 		p.votes[i]++;
 		Poll.update(id, {$set: {votes: p.votes}});
 		Vote.insert({poll_id: id, user_email: Meteor.user().emails[0].address, user_id: Meteor.userId(), channel_id: p.channel_id, option: option});

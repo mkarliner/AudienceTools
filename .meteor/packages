@@ -7,7 +7,7 @@ preserve-inputs
 accounts-password
 accounts-base
 accounts-ui
-router
 foundation-icons-social
 less
 bootstrap-less
+router

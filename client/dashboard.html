@@ -3,23 +3,35 @@
 	<h1>Dashboard for {{channel.name}}</h1>
 	
 	<h2>Polls</h2>
-	<table border=1>
-		<tr><th>Question</th><th colspan="3">Votes</th><!-- <th>Time Left</th> --></tr>
-	    {{#each polls}}
-	    <tr> 
-			<td style="word-wrap: break-word"><a href="/polls/{{_id}}">{{ question}}</a></td>
-			{{#each options}}
-				<td class="option">{{this}}</td>
-			{{/each}}
-		</tr>
-		<tr>
-			<td></td>
-			{{#each votes}}
-				<td class="vote">{{this}}</td>
-			{{/each}}
-			<!-- <td>{{time_left}}</td> -->
-		</tr>
-	    {{/each}}
+	<table border=1 >
+		<tr><td>
+			<table >
+				<tr><th>Question</th><th colspan="3">Votes</th> <!-- <th>Time Left</th> --></tr>
+			    {{#each polls}}
+			    <tr> 
+					<td style="word-wrap: break-word"><a href="/polls/{{_id}}">{{ question}}</a></td>
+					{{#each options}}
+						<td class="option">{{this}}</td>
+					{{/each}}
+				</tr>
+				<tr>
+					<td></td>
+					{{#each votes}}
+						<td class="vote">{{this}}</td>
+					{{/each}}
+					<!-- <td>{{time_left}}</td> -->
+				</tr>
+			    {{/each}}
+			</table>
+		</td>
+		<td class="full-height" valign="top">
+			<table class="full-height"  border=1>
+				<tr><th>Latest Question</th></tr>
+				<tr><td  class="full-height">{{latest_question}}</td></tr>
+				<tr><th>Latest Comments</th></tr>
+				<tr><td>{{latest_comment}}</td></tr>
+			</table>
+		</td></tr>
 	</table>
 	</div>
 	<div class="well">

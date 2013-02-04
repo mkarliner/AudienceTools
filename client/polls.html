@@ -2,10 +2,11 @@
 	<div class="well">
 		<h1>Polls</h1>
 	  <table class="table table-bordered">
-		<tr><th>Question</th><!-- <th>Time Left</th> --></tr>
+		<tr><th>Question</th><td></td><!-- <th>Time Left</th> --></tr>
 	    {{#each list}}
 	    <tr> 
 			<td><a href="/polls/{{_id}}">{{question}}</a></td>
+			<td><a href="/polls/{{_id}}">Click to Vote</a></td>
 			<!-- <td>{{time_left}}</td> -->
 		</tr>
 	    {{/each}}

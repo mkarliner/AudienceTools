@@ -61,6 +61,9 @@ h2 {
 	color: #e5372a;
 }
 
-table {
+.full-height {
+	background-color: lightgrey;
+	height: 100%;
+	valign: top;
 	
 }

@@ -42,7 +42,7 @@
 					<th>Votes</th>
 				</tr>
 				{{#each options}}
-					<tr><td>{{this}}</td><td>{{vote_cnt this}}</td></tr>
+					<tr><td>{{this}}</td><td>{{vote_cnt this}}</td><td></td></tr>
 				{{/each}}
 				<tr>
 			</table>
@@ -50,16 +50,21 @@
 		
 		<div class="well">
 			<h2>Votes</h2>
-			<table border=1>
+			<table border=0>
 				<tr>
 					<th>Who</th>
 					<th>What</th>
 				</tr>
 				{{#each votes}}
-					<tr><td>{{this.user_email}}</td><td>{{this.option}}</td></tr>
+					<tr><td>{{this.user_email}}</td><td>,</td><td>{{this.option}} </td></tr>
 				{{/each}}
 				<tr>
 			</table>
+		<div class="well">
+		{{#each votes}}
+	<div>		{{this.user_mail}}  <div/>
+		{{/each}}
+		</div>
 		</div>
 	{{/if}}
 	{{/with}}

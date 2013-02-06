@@ -15,10 +15,16 @@ Template.poll.vote_cnt = function(option) {
 	var id = Session.get('currentPollId');
  	p = Poll.findOne({_id: id});
 	var i =0;
+	/*
 	while(p.options[i] != option && i < p.options.length) {
 		i++;
 	}
 	return(p.votes[i]);
+
+	*/
+	var votes = Vote.find({poll_id: id, option: option}).fetch();
+	console.log("votes", votes);
+	return votes.length;
 }
 
 Template.poll.votes = function() {

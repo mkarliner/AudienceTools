@@ -3,14 +3,14 @@ Channel.allow({
 	insert: function() {
 		return true;
 	},
-	fetch: ['name'],
-	remove: function(userId, doc) {
-		console.log("Remove ch ", userId, doc);
-		if(userId == doc.owner_id) {
+	remove: function(userId, docs) {
+		// console.log("Remove ch",  docs[0].owner_id, Meteor.userId);
+		return true;
+		if(userId == docs[0].owner_id) {
 			return true;
 		} else {
 			return false;
 		}
 	},
-
+	fetch: ['name'],
 })

@@ -4,19 +4,26 @@
 	
 	<h2>Polls</h2>
 	<table border=1 >
+		
 		<tr><td>
-			<table >
+			<table class="fixed-table" border=1>
+				<colgroup>
+					<col style="width:50%;">
+					<col style="width:20%">
+					<col style="width:15%">
+					<col style="width:15%">
+				</colgroup>
 				<tr><th>Question</th><th colspan="3">Votes</th> <!-- <th>Time Left</th> --></tr>
 			    {{#each polls}}
 			    <tr> 
-					<td style="word-wrap: break-word"><a href="/polls/{{_id}}">{{ question}}</a></td>
+					<td class="dashquestion" style="word-wrap: break-word"><a href="/polls/{{_id}}">{{ question}}</a></td>
 					{{#each options}}
 						<td class="option">{{this}}</td>
 					{{/each}}
 				</tr>
 				<tr>
 					<td></td>
-					{{#each votes}}
+					{{#each vote_totals  }}
 						<td class="vote">{{this}}</td>
 					{{/each}}
 					<!-- <td>{{time_left}}</td> -->
@@ -24,11 +31,11 @@
 			    {{/each}}
 			</table>
 		</td>
-		<td class="full-height" valign="top">
-			<table class="full-height"  border=1>
+		<td class="full-height latest-table" valign="top">
+			<table class="full-height"   width=100%  border=1>
 				<tr><th>Latest Question</th></tr>
 				<tr><td  class="full-height">{{latest_question}}</td></tr>
-				<tr><th>Latest Comments</th></tr>
+				<tr><th>Latest Comment</th></tr>
 				<tr><td>{{latest_comment}}</td></tr>
 			</table>
 		</td></tr>

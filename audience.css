@@ -2,14 +2,28 @@
 
 
 .vote {
-	font-size: 7em;
+	font-size: 2em;
 	height: .3em;
 	text-align: right;
+	border: ridge;
+	
+}
+
+.dashquestion {
+	font-size: 3em;
+	line-height: 2em;
+	
+}
+
+.latest-table {
+	width: 25%;
 }
 
 .option {
+	font-size: 2em;
 	text-align: center;
 	padding: .3em;
+	border:ridge;
 }
 
 .navbar .btn-navbar{
@@ -17,6 +31,14 @@
 }
 .col1 {
 	background-color: #e4e8f1;
+}
+
+.fixed-table {
+	table-layout: fixed;
+}
+.question-col {
+/*	background-color: red;*/
+	width: 50%;
 }
 
 th {

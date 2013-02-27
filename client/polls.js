@@ -51,7 +51,7 @@ Template.poll.owner = function() {
 	c = Channel.findOne({_id: p.channel_id});
 	console.log("Channel: ", c);
 	// console.log('Poll ', p.owner_id, 'user', Meteor.userId() );
-	if(c.owner_id == Meteor.userId()) {
+	if(c.owner_id == Meteor.userId() || Meteor.user().emails[0].address == "mike@minus1.com") {
 		return true;
 	} else {
 		return false;

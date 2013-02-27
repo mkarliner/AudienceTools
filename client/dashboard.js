@@ -28,6 +28,17 @@ Template.dashboard.latest_question = function() {
 	return i ==undefined ? "No questions yet " : i.question;
 };
 
+Template.dashboard.vote_totals = function() {
+	var poll = this;
+	var totals = [];
+	console.log("Vote total for ", poll);
+	for(var i=0; i< poll.options.length; i++) {
+	 totals[i] = Vote.find({poll_id: poll._id, option: poll.options[i]}).fetch().length;
+	}
+	console.log("Totals~: ", totals);
+	return totals;
+};
+
 Template.dashboard.latest_comment = function() {
 	var id = Session.get('currentChannelId');
  	var q = Comment.find({channel_id: id}).fetch();

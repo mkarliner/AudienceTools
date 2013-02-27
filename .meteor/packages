@@ -11,3 +11,6 @@ foundation-icons-social
 less
 bootstrap-less
 router
+accounts-google
+accounts-facebook
+accounts-twitter

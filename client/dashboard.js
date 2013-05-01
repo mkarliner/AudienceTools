@@ -4,6 +4,20 @@ Template.dashboard.channel =  function() {
 	return (p);
 };
 
+Template.dashboard.isOwner = function(chan) {
+	if(Meteor.user()) {
+		console.log("CHAN ", chan);
+		var id = Session.get('currentChannelId');
+		console.log("ID ", id);
+		p = Channel.findOne({_id: id});
+		console.log("DeL:", Meteor.userId(), p.owner_id);
+		return( Meteor.userId() == p.owner_id);
+	} else {
+		return false;
+	}
+	
+};	
+
 Template.dashboard.open_questions = function() {
 	var id = Session.get('currentChannelId');
  	var q = Question.find({channel_id: id, status: 'open'}).fetch();
@@ -15,7 +29,6 @@ Template.dashboard.open_questions = function() {
 Template.dashboard.closed_questions = function() {
 	var id = Session.get('currentChannelId');
  	var q = Question.find({channel_id: id, status: 'closed'}).fetch();
-	console.log(q);
 	return q.length;
 };
 

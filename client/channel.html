@@ -1,6 +1,10 @@
 <template name="channels">
-	{{#if currentUser }}
 	<h1>Channels</h1>
+	<div class="pull-right">
+		{{#if currentUser }}
+		<button class="btn btn-primary">New Channel</button>
+		{{/if }}
+	</div>
 	<div class="well">
   		<table class="table table-bordered">
 		  <colgroup>
@@ -16,7 +20,7 @@
 			</tr>
 	    	{{#each list}}
 		    <tr>
-				<td> <a href="/channels/{{_id}}">{{name}}</a></td>
+				<td> <a href="/channels/{{_id}}/dashboard">{{name}}</a></td>
 				<td>{{last_date}} </td>
 				<td>{{owner_email}}</td>
 				{{#if owner this}}
@@ -26,9 +30,9 @@
 		    {{/each}}
 	  </table>
 	</div>
-	{{ else }}
-		<div class="well">
+		<!-- <div class="well">
 			Please click on Sign In to  log in or create an new account
-		</div>
-	{{/if}}
+		</div> -->
+
 </template>
+

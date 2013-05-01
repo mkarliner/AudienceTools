@@ -6,11 +6,13 @@
 preserve-inputs
 accounts-password
 accounts-base
-accounts-ui
 foundation-icons-social
 less
 bootstrap-less
-router
 accounts-google
 accounts-facebook
 accounts-twitter
+accounts-ui
+router
+d3
+nvd3

@@ -1,16 +1,31 @@
+if (Meteor.is_client) {
+
 Meteor.Router.add({
 	'/': 	'channels',
+	'/channels/new': function(id) {
+		console.log("New Channel");
+		return 'newchannel';
+	},
 	'/channels/:id': function(id) {
 		Session.set('currentChannelId', id);
-		return 'slides';
+		return 'dashboard';
 	},
 	'/channels/:id/dashboard': function(id) {
 		Session.set('currentChannelId', id);
 		return 'dashboard';
 	},
 	'/channels/:id/delete': function(id) {
-		console.log("Removing channel ", id)
+		console.log("Removing channel ", id);
+		polls = Poll.find({channel_id: id});
+		for(var p=0; p < polls.length; p++) {
+			console.log("Removing poll ", polls[p]._id);
+			Poll.remove(polls[p]._id);
+		}
+		console.log("CHAN:", id);
 		Channel.remove(id);
+		return 'channels';
+	},
+	'/channels': function() {
 		return 'channels';
 	},
 	'/slides': 		'slides',
@@ -18,11 +33,17 @@ Meteor.Router.add({
 		Session.set('currentSlideId', id);
 		return 'slide';
 	},
+	'/polls/new': function(id) {
+		console.log("New Poll");
+		return 'newpoll';
+	},
 	'/polls': 	'polls',
 	'/polls/:id': function(id){
 		Session.set('currentPollId', id);
 		return 'poll';
 	},
+	'/poll': 'poll',
+	'/options/new': 'newoption',
 	'/topics': 'topics',
 	'/topics/:id': function(id){
 		Session.set('currentTopicId', id);
@@ -44,7 +65,8 @@ Meteor.Router.add({
 		} else {
 			return 'aboutThem';
 		}
-	}
+	},
+	'*': "not found"
 });
 
 
@@ -63,8 +85,9 @@ Meteor.Router.filters({
 
   'checkChannelSelected': function(page) {
 	var channel_id = Session.get('currentChannelId');
-	// console.log('Channel: ', channel_id);
-	if(channel_id !=  undefined) {
+	console.log('Channel: ', channel_id);
+	console.log("PAGE: ", page);
+	if(channel_id !=  undefined || page == "newchannel") {
 		return page;
 	} else {
 		return 'channels';
@@ -72,5 +95,7 @@ Meteor.Router.filters({
 }
 });
 
-Meteor.Router.filter('checkLoggedIn');
+// Meteor.Router.filter('checkLoggedIn');
 Meteor.Router.filter('checkChannelSelected');
+
+}

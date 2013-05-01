@@ -1,0 +1,28 @@
+<template name="vote">
+	sadfasdfsa
+	<form class="form" id="voteForm">
+		<fieldset>
+			<div class="control-group">
+				<legend>Vote</legend>
+				<div class="controls">
+	 				<label>Your name</label> 
+					<input type="text" class="input" name="currentName" id="currentName" value="{{userName}}"></input>
+					<div id="option-error"></div>
+				</div>
+				{{#each options }}	
+					<div class="controls">
+						<label class="radio">
+				    	<input type="radio" name="option", value="{{this}}" id="{{this}}">{{this}}</input>
+						</label>
+					</div>	
+				{{/each }}		
+				<div class="controls">
+					 <button class="btn btn-primary " id="vote-btn">Vote</button>
+				</div>
+			</div>
+		</fieldset>
+	</form>
+</template>
+
+
+

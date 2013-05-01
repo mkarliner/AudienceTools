@@ -54,6 +54,7 @@
 		<tr><td>Votes</td><td>{{total_votes}}</td></tr>
 	</table>
 	</div>
-	
+	{{#if isOwner channel }}
 	<a class="btn" href="/channels/{{channel._id}}/delete">Delete this channel</a>
+	{{/if }}
 </template>

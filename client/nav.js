@@ -1,7 +1,7 @@
 Template.nav.events = {
 	'click #channels': function() {
 		// console.log("Channel button clicked", this.event);
-		Meteor.Router.to('/');
+		Meteor.Router.to('/channels');
 	},
 	'click #slides': function() {
 		Meteor.Router.to('/slides');
@@ -23,4 +23,9 @@ Template.nav.currentChannel = function() {
 	} else {
 		return false;
 	}
+},
+
+Template.nav.userName = function() {
+	u = Session.get('currentUserName');
+	return u ? u : "Anonymous";
 }

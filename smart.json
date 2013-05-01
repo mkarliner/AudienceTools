@@ -1,10 +1,10 @@
 {
   "packages": {
-    "collection-api": {},
     "connect-log": {},
     "router": {},
     "foundation-icons-general": {},
     "foundation-icons-social": {},
-    "bootstrap-less": {}
+    "bootstrap-less": {},
+    "nvd3": {}
   }
 }

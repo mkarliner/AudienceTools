@@ -9,17 +9,63 @@ Template.channels.logged_in = function() {
 	}else{
 		return false;
 	}
-}
+},
 
 Template.channels.last_date = function() {
 	var d =new Date(this.last_run);
-	return d.format("hh:MM TT");
+	// return d.format("hh:MM TT");
+	return this.last_run;
 },
 
 Template.channels.owner = function(channel) {
-	if(Meteor.userId() == channel.owner_id || Meteor.user().emails[0].address == "mike@minus1.com") {
+	if(Meteor.user() && (Meteor.userId() == channel.owner_id || Meteor.user().emails[0].address == "mike@minus1.com")) {
 		return true;
 	} else {
 		return false;
 	}
-}
+},
+
+
+Template.channels.events = {
+	'click .btn': function(ev) {
+		Meteor.Router.to('/channels/new');
+	}
+},
+
+
+// Template.newchannel.events = {
+// 	'click .btn': function(ev) {
+// 		var name = document.getElementById("channelname").value;
+// 		console.log("Channel Name: ", name);
+// 		c = Channel.insert({
+// 			name: name,
+// 			owner_id: Meteor.userId(), 
+// 			owner_email: Meteor.user().emails[0].address,
+// 			last_run: new Date(),
+// 			});
+// 		Session.set("currentChannelId", c);
+// 		Meteor.Router.to('/channels/' + c);
+// 	}
+
+//}
+
+
+
+Regulate.channelForm.onSubmit(function (error, data) {
+    if (error) {
+      console.log('Client-side validation failed.');
+    } else {
+      console.log('Client-side validation passed!');
+     var name = document.getElementById("channelname").value;
+	console.log("Channel Name: ", name);
+	c = Channel.insert({
+		options: [],
+		name: name,
+		owner_id: Meteor.userId(), 
+		owner_email: Meteor.user().emails[0].address,
+		last_run: new Date(),
+		});
+	Session.set("currentChannelId", c._id);
+	Meteor.Router.to('/channels');
+    }
+  });

@@ -6,6 +6,9 @@ Poll.allow({
 	update: function() {
 		return true;
 	},
+	remove: function() {
+		return true;
+	},
 	fetch: ['question']
 
 })

@@ -1,3 +1,5 @@
+console.log("In main.js");
+
 Meteor.subscribe("polls");
 Meteor.subscribe("channels");
 Meteor.subscribe("slides");
@@ -7,31 +9,37 @@ Meteor.subscribe("topics");
 Meteor.subscribe("comments");
 
 
-Poll.find().observe({
-	added: function(doc, idx) {
-		if(Meteor.user() != null && doc.channel_id == Session.get('currentChannelId')) {
-			Session.set("currentAlert", true);
-			Session.set("alertBody", "<a href=/polls/" + doc._id + ">" + "New Poll: " + doc.question + "</a>" );
-			Meteor.setTimeout(function() {
-				Session.set("currentAlert", false);
-			}, 10000);
-			// console.log("Poll added", doc, idx);
-		}
-	}
-});
+UserName = function() {
+	return Session.get("userName");
+}
 
-Topic.find().observe({
-	added: function(doc, idx) {
-		if(Meteor.user() != null && doc.channel_id == Session.get('currentChannelId')) {
-			Session.set("currentAlert", true);
-			Session.set("alertBody", "<a href=/topics/" + doc._id + ">" + "New Topic: " + doc.subject + "</a>" );
-			Meteor.setTimeout(function() {
-				Session.set("currentAlert", false);
-			}, 10000);
-			// console.log("Topic added", doc, idx);
-		}
-	}
-});
+
+
+// Poll.find().observe({
+// 	added: function(doc, idx) {
+// 		if(Meteor.user() != null && doc.channel_id == Session.get('currentChannelId')) {
+// 			Session.set("currentAlert", true);
+// 			Session.set("alertBody", "<a href=/polls/" + doc._id + ">" + "New Poll: " + doc.question + "</a>" );
+// 			Meteor.setTimeout(function() {
+// 				Session.set("currentAlert", false);
+// 			}, 10000);
+// 			// console.log("Poll added", doc, idx);
+// 		}
+// 	}
+// });
+// 
+// Topic.find().observe({
+// 	added: function(doc, idx) {
+// 		if(Meteor.user() != null && doc.channel_id == Session.get('currentChannelId')) {
+// 			Session.set("currentAlert", true);
+// 			Session.set("alertBody", "<a href=/topics/" + doc._id + ">" + "New Topic: " + doc.subject + "</a>" );
+// 			Meteor.setTimeout(function() {
+// 				Session.set("currentAlert", false);
+// 			}, 10000);
+// 			// console.log("Topic added", doc, idx);
+// 		}
+// 	}
+// });
 
 
 /*

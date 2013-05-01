@@ -1,6 +1,11 @@
 <template name="polls">
 	<div class="well">
 		<h1>Polls</h1>
+		<div class="pull-right">
+			{{#if currentUser }}
+			<button class="btn btn-primary">New Poll</button>
+			{{/if }}
+		</div>
 	  <table class="table table-bordered">
 		<tr><th>Question</th><td></td><!-- <th>Time Left</th> --></tr>
 	    {{#each list}}
@@ -11,61 +16,64 @@
 		</tr>
 	    {{/each}}
 	  </table>
-  </div>
+    </div>
+</template>
+
+
+<template name="newpoll">
+	<form class="form-horizontal" id="pollForm">
+		<fieldset>
+			<div class="control-group">
+				<legend>New Poll</legend>
+				<div class="controls">
+	 				<label>Question</label> 
+					<input type="text" class="input" name="question" id="pollquestion" value=""></input>
+					<div id="question-error"></div>
+				</div>				
+				<div class="controls">
+					 <button class="btn btn-primary newpoll">Create Poll</button>
+				</div>
+			</div>
+		</fieldset>
+	</form>
 </template>
 
 <template name="poll">
 	{{#with poll}}
-	<div class="well">
-		<p class="topic-subject">Poll: {{question}}</p>
-		<!-- <h2>Time Left: {{time_left}}</h2> -->
-	  <div class="btn-group-wrap">
-		{{#unless voted}}
-		<div class="btn-group btn-group-vertical">
-	    	{{#each options}}
-		    	<button class="btn poll-btn" id="{{this}}">{{this}}</button> 
-		    {{/each}}
-		</div>
-		{{/unless}}
-		{{#if voted}}
-			You have voted on this poll
-		{{/if}}
-	  </div>
-	</div>
-	{{#if owner}}
-		
+
 		<div class="well">
-			<h2>Summary</h2>
-			<table border=1>
-				<tr>
-					<th>Option</th>
-					<th>Votes</th>
-				</tr>
-				{{#each options}}
-					<tr><td>{{this}}</td><td>{{vote_cnt this}}</td><td></td></tr>
-				{{/each}}
-				<tr>
-			</table>
+			<p class="topic-subject">Poll: {{question}}</p>
+			<!-- <h2>Time Left: {{time_left}}</h2> -->
+			{{#if currentUser}}
+		  <div>		{{> newoption }} </div>
+		  <div>	<button class="btn secondary-btn" id="delete-btn">Delete Poll</button></div>
+			{{/if }}
+		  {{> vote }}
+		  {{#unless voted}}
+		  {{/unless}}
+		  {{#if voted}}
+			 You have voted on this poll
+		   {{/if}}
+		 </div>
 		</div>
 		
-		<div class="well">
-			<h2>Votes</h2>
-			<table border=0>
-				<tr>
-					<th>Who</th>
-					<th>What</th>
-				</tr>
-				{{#each votes}}
-					<tr><td>{{this.user_email}}</td><td>,</td><td>{{this.option}} </td></tr>
-				{{/each}}
-				<tr>
-			</table>
-		<div class="well">
-		{{#each votes}}
-	<div>		{{this.user_mail}}  <div/>
-		{{/each}}
-		</div>
-		</div>
-	{{/if}}
+			<div class="well">
+				<h2>Summary</h2>
+				<table border=1>
+					<tr>
+						<th>Option</th>
+						<th>Votes</th>
+					</tr>
+					{{#each options}}
+						<tr><td>{{this}}</td><td>{{vote_cnt this}}</td><td></td></tr>
+					{{/each}}
+					<tr>
+				</table>
+			</div>
+		
+			{{> chart }}
+		
+			<div class="well">
 	{{/with}}
+
 </template>

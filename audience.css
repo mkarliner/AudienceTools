@@ -89,3 +89,8 @@ h2 {
 	valign: top;
 	
 }
+
+svg {
+	width: 50%;
+	height: 50%;
+}

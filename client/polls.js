@@ -80,7 +80,7 @@ Template.poll.vote_cnt = function(option) {
 
 Template.poll.votes = function() {
 	var id = Session.get('currentPollId');
-	var votes = Vote.find({poll_id: p._id})
+	var votes = Vote.find({poll_id: id}).fetch();
 	return votes;
 }
 

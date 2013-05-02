@@ -1,5 +1,4 @@
 <template name="vote">
-	sadfasdfsa
 	<form class="form" id="voteForm">
 		<fieldset>
 			<div class="control-group">
@@ -7,12 +6,13 @@
 				<div class="controls">
 	 				<label>Your name</label> 
 					<input type="text" class="input" name="currentName" id="currentName" value="{{userName}}"></input>
+					<div id="name-error"></div>
 					<div id="option-error"></div>
 				</div>
-				{{#each options }}	
+				{{#each this.options }}	
 					<div class="controls">
 						<label class="radio">
-				    	<input type="radio" name="option", value="{{this}}" id="{{this}}">{{this}}</input>
+				    	<input type="radio" name="option" value="{{this}}" id="{{this}}">{{this}}</input>
 						</label>
 					</div>	
 				{{/each }}		

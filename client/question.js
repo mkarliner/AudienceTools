@@ -26,6 +26,7 @@ Template.question.open = function(){
 };
 	
 Template.question.about = function(id) {
+	return "Nothing much";
 	if(id == 'general') {
 		return 'General Question';
 	} else {

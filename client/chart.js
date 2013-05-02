@@ -1,12 +1,9 @@
 Template.chart.rendered = function () {
-	console.log("RENDERED: ",this)
+	console.log("CHART RENDERED: ",this)
     var id = Session.get('currentPollId');
-	var rp = Poll.findOne({_id: id});
-	console.log("POLL: ", rp);
-	var votes = Vote.find({poll_id: rp._id}).fetch();
+	var p = Poll.findOne({_id: id});
+	console.log("POLL: ", p);
 
-
-	console.log("D3 ", d3.svg);
 	console.log("Poll rendered", this);
 	this.node = this.find("#canvas");
 	
@@ -22,10 +19,10 @@ Template.chart.rendered = function () {
 	}
 	
 	for( i=0; i< p.options.length; i++) {
-		votes = Vote.find({poll_id: id, option: p.options[i]}).fetch();
+		var votes = Vote.find({poll_id: id, option: p.options[i]}).fetch();
 		data[0].values[i] =  {label: p.options[i], value: votes.length};
 	}
-	
+	console.log("CHART VOTES: ", data);
 	nv.addGraph(function() {
 	  var chart = nv.models.discreteBarChart()
 	      .x(function(d) { return d.label })
@@ -34,7 +31,7 @@ Template.chart.rendered = function () {
 	      .tooltips(false)
 	      .showValues(true)
 
-	  d3.select('#canvas svg')
+	  d3.select('svg ')
 	      .datum(data)
 	    .transition().duration(500)
 	      .call(chart);

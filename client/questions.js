@@ -29,13 +29,14 @@ Template.new_question.events = {
 	'click .btn': function(ev) {
 		console.log("CHANNEL: ", Session.get('currentChannelId'));
 		var question = document.getElementById("question").value;
-		var about = document.getElementById("about").value;
+		// var about = document.getElementById("about").value;
+		var about ="";
 		console.log("Question: ", question, about);
 		Question.insert({
 			question: question,
 			about: about, 
 			user_id: Meteor.userId(), 
-			user_email: Meteor.user().emails[0].address,
+			user_email: "foo@bar.com",
 			channel_id: Session.get('currentChannelId'),
 			status: 'open',
 			});

@@ -13,6 +13,19 @@
 				
 					<div class="nav pull-right">{{userName}}</div>
 
+
+					<ul class="nav nav-tabs">	 
+						{{#if currentChannel }}					
+						<!-- <li><a id="slides" href="#">Slides</a></li> -->
+						<li class="{{ activeTab 'dashboard' }}"><a id="dashboard" href="#">Dashboard</a></li>
+						<li class="{{ activeTab 'polls' }}"><a id="polls" href="#">Polls</a></li>
+						<li class="{{ activeTab 'topics' }}"><a id="topics" href="#">Topics</a></li>
+						<li class="{{ activeTab 'questions' }}"><a id="questions" href="#">Questions</a></li>
+						{{/if}}
+				    </ul>
+
+
+
 				     <div class="nav-collapse">
 				    <ul class="nav">	 
 				    	<li><a id="channels" href="#">Channels</a></li>	
@@ -38,13 +51,5 @@
 			</div>
 		</div>
 	</div>
-	<ul class="nav nav-tabs">	 
-		{{#if currentChannel }}					
-		<!-- <li><a id="slides" href="#">Slides</a></li> -->
-		<li class="{{ activeTab 'dashboard' }}"><a id="dashboard" href="#">Dashboard</a></li>
-		<li class="{{ activeTab 'polls' }}"><a id="polls" href="#">Polls</a></li>
-		<li class="{{ activeTab 'topics' }}"><a id="topics" href="#">Topics</a></li>
-		<li class="{{ activeTab 'questions' }}"><a id="questions" href="#">Questions</a></li>
-		{{/if}}
-    </ul>
+
 </template>

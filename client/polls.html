@@ -50,7 +50,7 @@
 		<div class="well">
 			<p class="topic-subject">Poll: {{question}}</p>
 			<!-- <h2>Time Left: {{time_left}}</h2> -->
-			{{#if currentUser}}
+			{{#if Template.channel.owner}}
 		  <div>		{{> newoption }} </div>
 		  <div>	<button class="btn secondary-btn" id="delete-btn">Delete Poll</button></div>
 			{{/if }}
@@ -63,6 +63,8 @@
 		   {{/if}}
 		 </div>
 		</div>
+		
+			{{> chart }}
 		
 			<div class="well">
 				<h2>Summary</h2>
@@ -78,7 +80,7 @@
 				</table>
 			</div>
 		
-			{{> chart }}
+		
 		
 			<div class="well">
 	{{/with}}

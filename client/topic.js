@@ -47,7 +47,7 @@ Template.topic.events = {
 			channel_id: Session.get('currentChannelId'),
 			body: body,
 			user_id: Meteor.userId(), 
-			user_email: Meteor.user().emails[0].address	});
+			name: Session.get('currentUserName')	});
 		},
 }
 

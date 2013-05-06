@@ -37,6 +37,35 @@ Template.channels.events = {
 },
 
 
+Template.channel.polls = function() {
+	var polls = Poll.find({channel_id: Session.get('currentChannelId')}).fetch();
+	console.log("POLLS: ", polls);
+	return polls;
+};
+
+Template.channel.topics = function() {
+	var topics = Topic.find({channel_id: Session.get('currentChannelId')}).fetch();
+	return topics;
+};
+
+Template.channel.questions = function() {
+	var questions = Question.find({channel_id: Session.get('currentChannelId')}).fetch();
+	return questions;
+};
+
+Template.channel.currentUserName = function() {
+	return Session.get("currentUserName");
+};
+
+Template.channel.owner = function() {
+	var channel = Channel.findOne(Session.get('currentChannelId'));
+	console.log("OWNER: ", channel, Meteor.user());
+	if(Meteor.user() && (Meteor.userId() == channel.owner_id || Meteor.user().emails[0].address == "mike@minus1.com")) {
+		return true;
+	} else {
+		return false;
+	}
+},
 // Template.newchannel.events = {
 // 	'click .btn': function(ev) {
 // 		var name = document.getElementById("channelname").value;
@@ -52,6 +81,16 @@ Template.channels.events = {
 // 	}
 
 //}
+
+
+Regulate.userForm.onSubmit(function(error, data) {
+	if (error) {
+      	console.log('Client-side validation failed.');
+    } else {
+      	console.log('Client-side validation passed!');
+		Session.set("currentUserName", data[0].value);
+	}
+}) ;
 
 
 

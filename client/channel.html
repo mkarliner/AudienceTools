@@ -15,7 +15,7 @@
 			<div class="well the-channels">
 				<ul class="unstyled channels">
 					{{#each list}}
-						<li><a href="/channels/{{_id}}/dashboard">{{name}}</a></li>
+						<li><a href="/channels/{{_id}}">{{name}}</a></li>
 					{{/each}}
 				</ul>
 			</div>
@@ -24,6 +24,77 @@
 		
 	<div class="modal hide fade" id="myModal">
 		{{> newchannel }}
+	</div>
+</template>
+
+<template name="channel">
+	{{#if currentUserName }}
+	<div class="row">
+
+			<div class="span8">
+				<h1 class="pull-left">Polls</h1>
+			</div>
+			<div class="span4">	
+				{{#if owner }}
+				<button class="btn btn-primary pull-right header-btn" href="#myModal" role="button" data-toggle="modal">New Poll</button>
+				{{/if }}
+			</div>
+			<div class="span12">
+				<div class="well the-polls">
+				
+	
+					<ul class="unstyled channels">
+						{{#each polls}}
+							<li><a href="/polls/{{_id}}">{{question}}</a></li>
+						{{/each}}
+					</ul>
+				</div>
+			</div>
+			<div class="span8">
+				<h1 class="pull-left">Topics</h1>
+			</div>
+			<div class="span4">	
+				{{#if owner }}
+				<button class="btn btn-primary pull-right header-btn" href="#myTopic" role="button" data-toggle="modal">New Topic</button>
+				{{/if }}
+			</div>
+			<div class="span12">
+
+				<ul class="unstyled channels">
+					{{#each topics}}
+						<li><a href="/topics/{{_id}}">{{subject}}</a></li>
+					{{/each}}
+				</ul>
+			</div>
+			<div class="span8">
+				<h1 class="pull-left">Questions</h1>
+			</div>
+			<div class="span4">	
+				
+				<button class="btn btn-primary pull-right header-btn" href="#myQuestion" role="button" data-toggle="modal">New Question</button>
+			
+			</div>
+			<div class="span12">
+
+				<ul class="unstyled channels">
+					{{#each questions}}
+						<li><a href="/questions/{{_id}}">{{question}}</a></li>
+					{{/each}}
+				</ul>
+			</div>
+		</div>
+	</div>
+	{{ else }}
+		{{> userForm }}
+	{{/if}}
+	<div class="modal hide fade" id="myModal">
+		{{> newpoll }}
+	</div>
+	<div class="modal hide fade" id="myTopic">
+		{{> newtopic }}
+	</div>
+	<div class="modal hide fade" id="myQuestion">
+		{{> new_question }}
 	</div>
 </template>
 

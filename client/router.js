@@ -8,7 +8,7 @@ Meteor.Router.add({
 	},
 	'/channels/:id': function(id) {
 		Session.set('currentChannelId', id);
-		return 'dashboard';
+		return 'channel';
 	},
 	'/channels/:id/dashboard': function(id) {
 		Session.set('currentChannelId', id);

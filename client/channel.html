@@ -9,37 +9,19 @@
 			{{/if }}
 		</div>
 	</div>
-
-
-
-	<div class="well">
-  		<table class="table table-bordered">
-		  <colgroup>
-		    <col  class="col1" width="50%">
-		    <col  class="col2">
-			<col width="25%">
-		  </colgroup>
-			<tr>
-				<th>Title</th>
-				<th>Last Started</th>
-				<th>Owner</th>
-				<th></th>
-			</tr>
-	    	{{#each list}}
-		    <tr>
-				<td> <a href="/channels/{{_id}}/dashboard">{{name}}</a></td>
-				<td>{{last_date}} </td>
-				<td>{{owner_email}}</td>
-				{{#if owner this}}
-				<td><a href="/channels/{{_id}}/dashboard">Dashboard</a></td>
-				{{/if}}
-			<tr>
-		    {{/each}}
-	  </table>
+	
+	<div class="row">
+		<div class="span12">
+			<div class="well the-channels">
+				<ul class="unstyled channels">
+					{{#each list}}
+						<li><a href="/channels/{{_id}}/dashboard">{{name}}</a></li>
+					{{/each}}
+				</ul>
+			</div>
+		</div>
 	</div>
-		<!-- <div class="well">
-			Please click on Sign In to  log in or create an new account
-		</div> -->
+		
 	<div class="modal hide fade" id="myModal">
 		{{> newchannel }}
 	</div>

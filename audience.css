@@ -99,9 +99,42 @@ svg {
 	margin-bottom: 0;
 }
 
+.the-channels {
+	padding: 0 20px;
+}
+
+.channels {
+	margin: 0;
+}
+.channels li a {
+	font-size: 1.8em;
+	border-bottom: 1px solid #ccc;
+	line-height: 1.8em;
+	display: block;
+	margin: 0 -20px;
+	padding: 10px 20px;
+}
+.channels li:last-child a {
+	border-bottom: none;
+}
+.channels li a:hover {
+	background: #0088cc;
+	text-decoration: none;
+	color: #fff;
+}
+.channels li a:hover:after {
+	content:'\00BB';
+	padding-left: 1em;
+}
+
 /* Utilities */
 /* align buttons vertically when displayed alongside a header */
 .header-btn {
 	margin-top: 15px;
 }
+.text-center {
+	text-align: center;
+}
+.brand {
+	float: none!important;
 }

@@ -1,6 +1,13 @@
 <template name="topics">
 	<div class="well">
 		<h1>Topics</h1>
+		<div class="well">
+		<div class="pull-right">
+			{{#if currentUser }}
+			<button class="btn btn-primary">New Topic</button>
+			{{/if }}
+		</div>
+		</div>
 	  <table class="table table-bordered" >
 		<colgroup>
 			<col class="col">
@@ -16,6 +23,23 @@
   </div>
 </template>
 
+<template name="newtopic">
+	<form class="form-horizontal" id="topicForm">
+		<fieldset>
+			<div class="control-group">
+				<legend>New Topic</legend>
+				<div class="controls">
+	 				<label>Subject</label> 
+					<input type="text" class="input" name="Subject" id="topic-subject" value=""></input>
+					<div id="subject-error"></div>
+				</div>				
+				<div class="controls">
+					 <button class="btn btn-primary">Create Topic</button>
+				</div>
+			</div>
+		</fieldset>
+	</form>
+</template>
 
 <template name="topic">
 	{{#with topic}}

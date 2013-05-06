@@ -1,17 +1,23 @@
 <template name="polls">
 	<div class="well">
 		<h1>Polls</h1>
+		<div class="well">
 		<div class="pull-right">
 			{{#if currentUser }}
 			<button class="btn btn-primary">New Poll</button>
 			{{/if }}
 		</div>
+		</div>
 	  <table class="table table-bordered">
-		<tr><th>Question</th><td></td><!-- <th>Time Left</th> --></tr>
+		<tr><th>Question</th><th>Status</th></tr>
 	    {{#each list}}
 	    <tr> 
 			<td><a href="/polls/{{_id}}">{{question}}</a></td>
-			<td><a href="/polls/{{_id}}">Click to Vote</a></td>
+			{{#if voted this}}
+				<td><a href="/polls/{{_id}}">You have voted</a></td>
+			{{ else }}
+				<td><a href="/polls/{{_id}}">Click to Vote</a></td>
+			{{/if}}
 			<!-- <td>{{time_left}}</td> -->
 		</tr>
 	    {{/each}}
@@ -48,8 +54,9 @@
 		  <div>		{{> newoption }} </div>
 		  <div>	<button class="btn secondary-btn" id="delete-btn">Delete Poll</button></div>
 			{{/if }}
-		  {{> vote }}
+
 		  {{#unless voted}}
+					  {{> vote }}
 		  {{/unless}}
 		  {{#if voted}}
 			 You have voted on this poll

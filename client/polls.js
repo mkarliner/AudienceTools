@@ -4,6 +4,14 @@ Template.polls.list = function() {
 	return polls;
 }
 
+Template.polls.voted = function(poll) {
+	if(Vote.findOne({poll_id: poll._id, name: Session.get('currentUserName')})) {
+		return true;
+	} else {
+		return false;
+	}
+}
+
 
 Template.polls.events = {
 	'click .btn': function(ev) {
@@ -85,9 +93,8 @@ Template.poll.votes = function() {
 }
 
 Template.poll.voted = function() {
-	return false;
 	var id = Session.get('currentPollId');
-	if(Vote.findOne({poll_id: id, user_id: Meteor.userId()})) {
+	if(Vote.findOne({poll_id: id, name: Session.get('currentUserName')})) {
 		return true;
 	} else {
 		return false;

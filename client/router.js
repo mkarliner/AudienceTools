@@ -45,6 +45,9 @@ Meteor.Router.add({
 	'/poll': 'poll',
 	'/options/new': 'newoption',
 	'/topics': 'topics',
+	'/topics/new': function() {
+		return 'newtopic';
+	},
 	'/topics/:id': function(id){
 		Session.set('currentTopicId', id);
 		return 'topic';

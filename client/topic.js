@@ -14,6 +14,30 @@ Template.topics.comments = function(id) {
 	return cnt > 0 ? cnt : "";
 };
 
+Template.topics.events = {
+	'click .btn': function(ev) {
+		console.log("New topic");
+		Meteor.Router.to('/topics/new');
+	}
+},
+
+Regulate.topicForm.onSubmit(function (error, data) {
+	console.log("Topic Form Submitted", data);
+	cid = Session.get("currentChannelId");
+    if (error) {
+      	console.log('Client-side validation failed.');
+    } else {
+      	console.log('Client-side validation passed!');
+		tid = Topic.insert({
+		channel_id: cid,
+		subject: data[0].value
+		});
+
+		Session.set("currentTopicId", tid);
+		Meteor.Router.to("/topics/" + tid);
+    }
+  });
+
 Template.topic.events = {
 	'click .btn': function(ev) {
 		console.log("comment comming");

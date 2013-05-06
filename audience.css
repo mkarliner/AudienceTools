@@ -2,7 +2,7 @@
 
 
 .vote {
-	font-size: 2em;
+	font-size: 1em;
 	height: .3em;
 	text-align: right;
 	border: ridge;
@@ -10,8 +10,8 @@
 }
 
 .dashquestion {
-	font-size: 3em;
-	line-height: 2em;
+	font-size: 1em;
+	line-height: 1em;
 	
 }
 
@@ -20,7 +20,7 @@
 }
 
 .option {
-	font-size: 2em;
+	font-size: 1em;
 	text-align: center;
 	padding: .3em;
 	border:ridge;

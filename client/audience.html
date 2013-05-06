@@ -6,12 +6,17 @@
 	</head>
 
 	<body>
+		<div class="row">
+			<div class="span1"></div>
+			<div class="span10 offset1">
+				{{>nav}}
 
-			{{>nav}}
-
-			{{>alerts}}
-			{{renderPage}}
-			{{>footer }}
+				{{>alerts}}
+				{{renderPage}}
+				{{>footer }}
+			</div>
+			<div class="span1"></div>
+		</div>
 	</body>
 
 
@@ -23,5 +28,5 @@
 
 
 <template name="footer">
-		<div class="nav pull-right">{{loginButtons}}</div>
+		<div class="nav">{{loginButtons}}</div>
 </template>

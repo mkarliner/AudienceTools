@@ -25,10 +25,14 @@ Template.channels.owner = function(channel) {
 	}
 },
 
+Template.channels.new_channel_active = function() {
+	Session.get("new_channel_active");
+},
 
 Template.channels.events = {
 	'click .btn': function(ev) {
-		Meteor.Router.to('/channels/new');
+		// Meteor.Router.to('/channels/new');
+		Session.set("new_channel_active", true);
 	}
 },
 

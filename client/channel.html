@@ -5,7 +5,7 @@
 		</div>
 		<div class="span4">	
 			{{#if currentUser }}
-			<button class="btn btn-primary pull-right header-btn">New Channel</button>
+			<button class="btn btn-primary pull-right header-btn" href="#myModal" role="button" data-toggle="modal">New Channel</button>
 			{{/if }}
 		</div>
 	</div>
@@ -40,6 +40,8 @@
 		<!-- <div class="well">
 			Please click on Sign In to  log in or create an new account
 		</div> -->
-	{{> newchannel }}
+	<div class="modal hide fade" id="myModal">
+		{{> newchannel }}
+	</div>
 </template>
 

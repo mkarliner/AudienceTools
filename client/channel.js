@@ -70,6 +70,7 @@ Regulate.channelForm.onSubmit(function (error, data) {
 		last_run: new Date(),
 		});
 	Session.set("currentChannelId", c._id);
+	$("#myModal").modal("hide");
 	Meteor.Router.to('/channels');
     }
   });

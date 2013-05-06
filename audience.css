@@ -95,6 +95,10 @@ svg {
 	height: 50%;
 }
 
+.modal form {
+	margin-bottom: 0;
+}
+
 /* Utilities */
 /* align buttons vertically when displayed alongside a header */
 .header-btn {

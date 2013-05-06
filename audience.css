@@ -94,3 +94,10 @@ svg {
 	width: 50%;
 	height: 50%;
 }
+
+/* Utilities */
+/* align buttons vertically when displayed alongside a header */
+.header-btn {
+	margin-top: 15px;
+}
+}

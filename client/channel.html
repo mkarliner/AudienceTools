@@ -1,9 +1,13 @@
 <template name="channels">
-	<h1>Channels</h1>
-	<div class="pull-right">
-		{{#if currentUser }}
-		<button class="btn btn-primary">New Channel</button>
-		{{/if }}
+	<div class="row">
+		<div class="span8">
+			<h1 class="pull-left">Channels</h1>
+		</div>
+		<div class="span4">	
+			{{#if currentUser }}
+			<button class="btn btn-primary pull-right header-btn">New Channel</button>
+			{{/if }}
+		</div>
 	</div>
 	<div class="well">
   		<table class="table table-bordered">

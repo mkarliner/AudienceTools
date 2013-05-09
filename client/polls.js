@@ -10,7 +10,7 @@ Template.polls.voted = function(poll) {
 	} else {
 		return false;
 	}
-}
+},
 
 
 Template.polls.events = {
@@ -118,7 +118,7 @@ Template.poll.owner = function() {
 	if(Meteor.user() && (c.owner_id == Meteor.userId() || Meteor.user().emails[0].address == "mike@minus1.com")) {
 		return true;
 	} else {
-		return true;
+		return false;
 	}
 }
 
@@ -135,12 +135,14 @@ Regulate.voteForm.onSubmit(function(error, data) {
       	console.log('Client-side validation failed.');
     } else {
       	console.log('Client-side validation passed!');
-		Session.set("currentUserName", data[0].value);
 		var id = Session.get('currentPollId');
 		console.log("DATA: ", data, "Cp: ", id);
 
 		var p = Poll.findOne({_id: id});
-		Vote.insert({poll_id: id, channel_id: p.channel_id, option: data[1].value, name: data[0].value});
+		// for(var i = 0; i < 1000; i++) {
+		// 	Vote.insert({poll_id: id, channel_id: p.channel_id, option: data[1].value, name: data[0].value});	
+		// }
+		Vote.insert({poll_id: id, channel_id: p.channel_id, option: data[0].value, name: Session.get("currentUserName")});
 	}
 }) ;
 

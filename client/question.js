@@ -1,9 +1,14 @@
 Template.question.events = {
-	'click .btn': function(ev) {
+	'click .answer-btn': function(ev) {
 		Question.update(
 			{_id: Session.get('currentQuestionId')},
 			{$set: {answer: document.getElementById("answer").value, status: "closed" }}
 			);
+		Meteor.Router.to('/questions');
+	},
+	
+	"click .delete-btn": function(ev) {
+		Question.remove(Session.get('currentQuestionId'));
 		Meteor.Router.to('/questions');
 	}
 }

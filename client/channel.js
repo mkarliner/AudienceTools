@@ -43,6 +43,17 @@ Template.channel.polls = function() {
 	return polls;
 };
 
+Template.channel.voted = function(poll) {
+	console.log("Voted");
+	if(Vote.findOne({poll_id: poll._id, name: Session.get('currentUserName')})) {
+			console.log("Voted", poll.question);
+		return true;
+	} else {
+			console.log("Vdoted", poll.question);
+		return false;
+	}
+}
+
 Template.channel.topics = function() {
 	var topics = Topic.find({channel_id: Session.get('currentChannelId')}).fetch();
 	return topics;

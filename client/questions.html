@@ -7,15 +7,13 @@
 	<div class="well">
 		<h1>Questions</h1>
 	  <table class="table table-bordered">
-		<tr><th>Question</th><th>Who</th><th>Slide/About</th><th>Status</th></tr>
+		<tr><th>Question</th><th>Who</th><th>Status</th></tr>
 	    {{#each list}}
 	    <tr> 
 			<td><a href="/question/{{_id}}">{{question}}</a></td>
-			<td>,</td>
-			<td>{{user_email}}</td>
-			<td>,</td>
 		
-			<td>,</td>
+			<td>{{name}}</td>
+
 			<td>{{status}}</td>
 		</tr>
 	    {{/each}}
@@ -48,8 +46,9 @@
 					{{/with}}
 				</div>
 				<div class="controls">
-					 <button class="btn btn-primary">Register Question</button>
+					 <button class="btn btn-primary question-btn">Register Question</button>
 				</div>
+				
 			</div>
 		</fieldset>
 

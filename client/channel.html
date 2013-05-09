@@ -40,12 +40,23 @@
 				{{/if }}
 			</div>
 			<div class="span12">
-				<div class="well the-polls">
+				<div class="well the-channels">
 				
-	
+			
 					<ul class="unstyled channels">
 						{{#each polls}}
-							<li><a href="/polls/{{_id}}">{{question}}</a></li>
+							<li >
+								<ul class = "unstyled">
+									<li class="litab"><a href="/polls/{{_id}}">{{question}}</a></li>
+									<li class="litab rightli">
+										{{#if voted this}}
+										<a class="general foundicon-checkmark"></a>	
+										{{ else }}
+											<a class="general foundicon-plus"></a>	
+										{{/if}}
+									</li>
+								</ul>
+							</li>
 						{{/each}}
 					</ul>
 				</div>
@@ -59,12 +70,17 @@
 				{{/if }}
 			</div>
 			<div class="span12">
+				<div class="well  the-polls">
 
-				<ul class="unstyled channels">
-					{{#each topics}}
-						<li><a href="/topics/{{_id}}">{{subject}}</a></li>
-					{{/each}}
-				</ul>
+					<ul class="unstyled channels">
+						{{#each topics}}
+							<ul>
+								<li class="litab"><a href="/topics/{{_id}}">{{subject}}</a></li>
+								<li class="litab rightli">{{num_comments}}</li>
+							</ul>
+						{{/each}}
+					</ul>
+				</div>
 			</div>
 			<div class="span8">
 				<h1 class="pull-left">Questions</h1>
@@ -75,12 +91,17 @@
 			
 			</div>
 			<div class="span12">
+				<div class=" well  the-polls">
 
-				<ul class="unstyled channels">
-					{{#each questions}}
-						<li><a href="/questions/{{_id}}">{{question}}</a></li>
-					{{/each}}
-				</ul>
+					<ul class="unstyled channels">
+						{{#each questions}}
+							<ul>
+								<li class="litab"><a href="/questions/{{_id}}">{{question}}</a></li>
+								<li class="litab rightli">{{status}}</li>
+							</ul>
+						{{/each}}
+					</ul>
+				</div>
 			</div>
 		</div>
 	</div>

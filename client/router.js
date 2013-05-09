@@ -62,6 +62,12 @@ Meteor.Router.add({
 		Session.set('currentQuestionId', id);
 		return 'question';
 	},
+	'/question/:id/delete': function(id) {
+		console.log("Removing question ", id);
+
+		Question.remove(id);
+		return 'channels';
+	},
 	'/about': 		function() {
 		if(Session.get('aboutUs')) {
 			return 'aboutUs';

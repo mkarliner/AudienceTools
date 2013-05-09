@@ -75,12 +75,10 @@ div.btn-group {
 
 h1 {
 	font-size: 2em;
-	color: #e5372a;
 }
 
 h2 {
 	font-size: 1em;
-	color: #e5372a;
 }
 
 .full-height {
@@ -107,7 +105,7 @@ svg {
 	margin: 0;
 }
 .channels li a {
-	font-size: 1.8em;
+/*	font-size: 1.8em;*/
 	border-bottom: 1px solid #ccc;
 	line-height: 1.8em;
 	display: block;
@@ -137,4 +135,23 @@ svg {
 }
 .brand {
 	float: none!important;
+}
+
+.litab {
+	display: inline-block;
+    list-style:none;
+    padding: 0px 5px 0px 5px;
+	font-size: 1.8em;
+}
+
+.rightli {
+	float: right;
+}
+
+.voted {
+	color: #669999;
+}
+
+.not-voted {
+	color: #006666;
 }

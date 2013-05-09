@@ -11,7 +11,8 @@
       "foundation-icons-general": {},
       "foundation-icons-social": {},
       "bootstrap-less": {},
-      "nvd3": {}
+      "nvd3": {},
+      "foundation-icons": {}
     },
     "packages": {
       "connect-log": {
@@ -44,10 +45,25 @@
         "tag": "v0.1.0",
         "commit": "1fa8242dacdde1c8da7df605e6cd76ef450da921"
       },
+      "foundation-icons": {
+        "git": "https://github.com/IainShigeoka/meteor-foundation-icons-all.git",
+        "tag": "v1.0.1",
+        "commit": "da3b8f7452f9019c904274f1ad00bf2949bc735c"
+      },
       "page-js-ie-support": {
         "git": "https://github.com/tmeasday/meteor-page-js-ie-support.git",
         "tag": "v1.3.5",
         "commit": "b99ed8380aefd10b2afc8f18d9eed4dd0d8ea9cb"
+      },
+      "foundation-icons-accessibility": {
+        "git": "https://github.com/IainShigeoka/meteor-foundation-icons-accessibility.git",
+        "tag": "v1.0.1",
+        "commit": "99103ed9989227791cb7819ba2b0da9aab6054b1"
+      },
+      "foundation-icons-gen-enclosed": {
+        "git": "https://github.com/IainShigeoka/meteor-foundation-icons-gen-enclosed.git",
+        "tag": "v1.0.1",
+        "commit": "05e89eea5c377ead581c28a13ac528db92c7fac0"
       }
     }
   }

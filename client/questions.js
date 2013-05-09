@@ -26,20 +26,20 @@ Template.new_question.slides = function() {
 }
 
 Template.new_question.events = {
-	'click .btn': function(ev) {
+	'click .question-btn': function(ev) {
 		console.log("CHANNEL: ", Session.get('currentChannelId'));
 		var question = document.getElementById("question").value;
 		// var about = document.getElementById("about").value;
 		var about ="";
 		console.log("Question: ", question, about);
-		Question.insert({
+		var qid = Question.insert({
 			question: question,
 			about: about, 
-			user_id: Meteor.userId(), 
-			user_email: "foo@bar.com",
+			name: Session.get("currentUserName"),
 			channel_id: Session.get('currentChannelId'),
 			status: 'open',
 			});
-		Meteor.Router.to('/questions');
+		$("#myQuestion").modal("hide");
+		// Meteor.Router.to('/questions/' + qid);
 	}
 }

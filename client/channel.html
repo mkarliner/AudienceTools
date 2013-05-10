@@ -39,6 +39,8 @@
 				<button class="btn btn-primary pull-right header-btn" href="#myModal" role="button" data-toggle="modal">New Poll</button>
 				{{/if }}
 			</div>
+			</div>
+			<div class="row">
 			<div class="span12">
 				<div class="well the-channels">
 				
@@ -76,7 +78,7 @@
 						{{#each topics}}
 							<ul>
 								<li class="litab"><a href="/topics/{{_id}}">{{subject}}</a></li>
-								<li class="litab rightli">{{num_comments}}</li>
+								<li class="litab rightli">{{num_comments this}}</li>
 							</ul>
 						{{/each}}
 					</ul>

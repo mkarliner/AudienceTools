@@ -75,6 +75,7 @@ Meteor.Router.add({
 			return 'aboutThem';
 		}
 	},
+	'/login': 'login',
 	'*': "not found"
 });
 
@@ -96,7 +97,7 @@ Meteor.Router.filters({
 	var channel_id = Session.get('currentChannelId');
 	console.log('Channel: ', channel_id);
 	console.log("PAGE: ", page);
-	if(channel_id !=  undefined || page == "newchannel") {
+	if(channel_id !=  undefined || page == "newchannel" || page == "login") {
 		return page;
 	} else {
 		return 'channels';

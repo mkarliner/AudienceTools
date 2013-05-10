@@ -137,6 +137,12 @@ svg {
 	float: none!important;
 }
 
+.foundicon-home {
+	float: left!important;
+	font-size: 2em;
+	text-align: center;
+}
+
 .litab {
 	display: inline-block;
     list-style:none;

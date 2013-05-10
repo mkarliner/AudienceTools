@@ -52,11 +52,16 @@ Template.channel.voted = function(poll) {
 			console.log("Vdoted", poll.question);
 		return false;
 	}
-}
+};
 
 Template.channel.topics = function() {
 	var topics = Topic.find({channel_id: Session.get('currentChannelId')}).fetch();
 	return topics;
+};
+
+Template.channel.num_comments = function(topic) {
+	var comments = Comment.find({topic_id: topic._id}).fetch();
+	return comments.length;
 };
 
 Template.channel.questions = function() {

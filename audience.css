@@ -135,6 +135,14 @@ svg {
 }
 .brand {
 	float: none!important;
+	padding: 0px 0px 20px 20px;
+	color: #ffffff!important;
+	
+}
+
+.logo {
+		background-image:url(http://www.itec.co.uk/g/2013/template/header_bg.gif) ;
+		
 }
 
 .foundicon-home {
@@ -160,4 +168,10 @@ svg {
 
 .not-voted {
 	color: #006666;
+}
+
+.form-error {
+	color: red;
+	font-color: red;
+	font-size: 1.5em;
 }

@@ -32,7 +32,7 @@ Regulate.topicForm.onSubmit(function (error, data) {
 		channel_id: cid,
 		subject: data[0].value
 		});
-
+		$("#myTopic").modal("hide");
 		Session.set("currentTopicId", tid);
 		Meteor.Router.to("/topics/" + tid);
     }

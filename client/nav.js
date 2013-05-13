@@ -49,3 +49,7 @@ Template.header.currentChannel = function() {
 		return chan;
 	}
 }
+
+Template.footer.hostname = function() {
+	return window.location.hostname;
+}

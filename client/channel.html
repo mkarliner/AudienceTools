@@ -36,7 +36,7 @@
 			</div>
 			<div class="span4">	
 				{{#if owner }}
-				<button class="btn btn-primary pull-right header-btn" href="#myModal" role="button" data-toggle="modal">New Poll</button>
+				<button class="btn btn-primary pull-right header-btn" href="#myPoll" role="button" data-toggle="modal">New Poll</button>
 				{{/if }}
 			</div>
 			</div>
@@ -110,7 +110,7 @@
 	{{ else }}
 		{{> userForm }}
 	{{/if}}
-	<div class="modal hide fade" id="myModal">
+	<div class="modal hide fade" id="myPoll">
 		{{> newpoll }}
 	</div>
 	<div class="modal hide fade" id="myTopic">

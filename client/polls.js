@@ -34,6 +34,7 @@ Regulate.pollForm.onSubmit(function (error, data) {
 		question: question,
 		options: new Array(),
 		});
+		$("#myPoll").modal("hide");
 		console.log("/poll/" + pid);
 		Session.set("currentPollId", pid);
 		Meteor.Router.to("/polls/" + pid);

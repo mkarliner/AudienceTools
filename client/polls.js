@@ -148,13 +148,13 @@ Regulate.voteForm.onSubmit(function(error, data) {
 }) ;
 
 
-// Template.poll.events = {
-// 	'click #delete-btn': function(ev) {
-// 		console.log("Delete Poll");
-// 		var id = Session.get('currentPollId');
-// 		var p = Poll.remove({_id: id});
-// 		Meteor.Router.to("/channels/" + Session.get("currentChannelId"));
-// 	},
+Template.poll.events = {
+	'click #delete-btn': function(ev) {
+		console.log("Delete Poll");
+		var id = Session.get('currentPollId');
+		var p = Poll.remove({_id: id});
+		Meteor.Router.to("/channels/" + Session.get("currentChannelId"));
+	},
 // 	'click #vote-btn': function(ev) {
 // 
 // 		console.log("EV: >", ev.target.id);
@@ -176,4 +176,4 @@ Regulate.voteForm.onSubmit(function(error, data) {
 // 		//Vote.insert({poll_id: id, user_email: Meteor.user().emails[0].address, user_id: Meteor.userId(), channel_id: p.channel_id, option: option});
 // 		Vote.insert({poll_id: id, channel_id: p.channel_id, option: data[1].value, name: data[0].value});
 // 	}
-// }
+}

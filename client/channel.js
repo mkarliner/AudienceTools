@@ -82,21 +82,15 @@ Template.channel.owner = function() {
 		return false;
 	}
 },
-// Template.newchannel.events = {
-// 	'click .btn': function(ev) {
-// 		var name = document.getElementById("channelname").value;
-// 		console.log("Channel Name: ", name);
-// 		c = Channel.insert({
-// 			name: name,
-// 			owner_id: Meteor.userId(), 
-// 			owner_email: Meteor.user().emails[0].address,
-// 			last_run: new Date(),
-// 			});
-// 		Session.set("currentChannelId", c);
-// 		Meteor.Router.to('/channels/' + c);
-// 	}
+Template.channel.events = {
+	'click #delete-btn': function(ev) {
+		console.log("Delete Channel");
+		var id = Session.get('currentChannelId');
+		var c = Channel.remove({_id: id});
+		Meteor.Router.to("/channels/");
+	},
 
-//}
+}
 
 
 Regulate.userForm.onSubmit(function(error, data) {

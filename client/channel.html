@@ -47,18 +47,18 @@
 			
 					<ul class="unstyled channels">
 						{{#each polls}}
-							<li >
-								<ul class = "unstyled">
+						
+								<ul >
 									<li class="litab"><a href="/polls/{{_id}}">{{question}}</a></li>
 									<li class="litab rightli">
 										{{#if voted this}}
-										<a class="general foundicon-checkmark"></a>	
+										<span class="general foundicon-checkmark"></span>	
 										{{ else }}
-											<a class="general foundicon-plus"></a>	
+											<span class="general foundicon-plus"></span>	
 										{{/if}}
 									</li>
 								</ul>
-							</li>
+						
 						{{/each}}
 					</ul>
 				</div>

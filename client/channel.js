@@ -82,6 +82,7 @@ Template.channel.owner = function() {
 		return false;
 	}
 },
+
 Template.channel.events = {
 	'click #delete-btn': function(ev) {
 		console.log("Delete Channel");
@@ -97,7 +98,7 @@ Regulate.userForm.onSubmit(function(error, data) {
 	if (error) {
       	console.log('Client-side validation failed.');
     } else {
-      	console.log('Client-side validation passed!');
+      	console.log('User Form Client-side validation passed!');
 		Session.set("currentUserName", data[0].value);
 	}
 }) ;

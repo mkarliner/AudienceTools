@@ -2,7 +2,7 @@
   "meteor": {
     "git": "https://github.com/meteor/meteor.git",
     "branch": "master",
-    "commit": "bfe4b72ebec4367eaddcdf0887fcf5e649d9dcb8"
+    "commit": "5d736d4bf0448c7db1f9b47124dfafc34a9631bb"
   },
   "dependencies": {
     "basePackages": {
@@ -11,8 +11,9 @@
       "foundation-icons-general": {},
       "foundation-icons-social": {},
       "bootstrap-less": {},
-      "nvd3": {},
-      "foundation-icons": {}
+      "foundation-icons": {},
+      "meteor_nvd3": {},
+      "marked": {}
     },
     "packages": {
       "connect-log": {
@@ -40,15 +41,20 @@
         "tag": "v0.0.2",
         "commit": "a04086b7f86f1d3e8f58ab801b37d08c40688693"
       },
-      "nvd3": {
-        "git": "https://github.com/adaptivelab/meteor-nvd3.git",
-        "tag": "v0.1.0",
-        "commit": "1fa8242dacdde1c8da7df605e6cd76ef450da921"
-      },
       "foundation-icons": {
         "git": "https://github.com/IainShigeoka/meteor-foundation-icons-all.git",
         "tag": "v1.0.1",
         "commit": "da3b8f7452f9019c904274f1ad00bf2949bc735c"
+      },
+      "meteor_nvd3": {
+        "git": "https://github.com/wescleveland/meteor_nvd3.git",
+        "tag": "v0.1.1",
+        "commit": "5cf64540339a8d2f3510bae352cb9881b655f013"
+      },
+      "marked": {
+        "git": "https://github.com/chuangbo/meteor-marked.git",
+        "tag": "v0.2.8.2",
+        "commit": "f5d9d6dbc013ad1bd568fa610eb4d8a479943f18"
       },
       "page-js-ie-support": {
         "git": "https://github.com/tmeasday/meteor-page-js-ie-support.git",

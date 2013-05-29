@@ -64,7 +64,7 @@
 	<table border=1 padding=10>
 		<tr><th>Comment</th><th>Who</th></tr>
 		{{#each comments}}
-		<tr><td>{{body}}</td>
+		<tr><td>{{#markdown}}{{body}}{{/markdown}}</td>
 		
 		<td>{{name}}</td></tr>
 		{{/each}}

@@ -15,7 +15,8 @@ accounts-twitter
 accounts-ui
 router
 d3
-nvd3
 foundation-icons
 foundation-icons-gen-enclosed
 foundation-icons-general
+meteor_nvd3
+marked

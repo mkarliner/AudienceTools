@@ -12,5 +12,5 @@ Channel.allow({
 			return false;
 		}
 	},
-	fetch: ['name'],
+	fetch: ['name', 'description'],
 })

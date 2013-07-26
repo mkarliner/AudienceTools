@@ -43,6 +43,12 @@ Template.channel.polls = function() {
 	return polls;
 };
 
+Template.channel.channel = function() {
+	var channel = Channel.findOne(Session.get('currentChannelId'));
+	console.log("CHANNEL: ", channel);
+	return channel;
+}
+
 Template.channel.voted = function(poll) {
 	console.log("Voted");
 	if(Vote.findOne({poll_id: poll._id, name: Session.get('currentUserName')})) {
@@ -111,10 +117,13 @@ Regulate.channelForm.onSubmit(function (error, data) {
     } else {
       console.log('Client-side validation passed!');
      var name = document.getElementById("channelname").value;
-	console.log("Channel Name: ", name);
+	var description = document.getElementById("description").value;
+	
+	console.log("Channel Name: ", name, " description ", description);
 	c = Channel.insert({
 		options: [],
 		name: name,
+		description: description,
 		owner_id: Meteor.userId(), 
 		owner_email: Meteor.user().emails[0].address,
 		last_run: new Date(),
